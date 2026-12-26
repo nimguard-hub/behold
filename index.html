@@ -88,6 +88,9 @@ li:not(:last-child)>.ev>.cap::after{content:"";position:absolute;left:25px;top:c
 .gb,.gp{position:absolute;left:calc(var(--s)*var(--h) + 1px);width:calc(var(--l)*var(--h) - 3px);top:2px;height:44px;border-radius:12px;background:var(--c);color:var(--on,#fff);font-size:14px;line-height:1.15;font-weight:600;padding:0 9px;overflow:hidden;display:flex;align-items:center}.gb span,.gp span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gp{background:var(--soft);color:var(--ink);top:calc(2px + var(--n)*48px)}.gb.past{background:color-mix(in srgb,var(--c) 32%,var(--paper));color:var(--ink)}.gb.dim{opacity:.18}
 .nl{position:absolute;top:24px;bottom:0;left:calc(var(--nw) + var(--s)*var(--h));width:2px;background:var(--ink);z-index:0;pointer-events:none}.gb,.gp{z-index:1}
 
+.zb{display:flex;gap:8px;margin:2px 0 12px}.zb button{min-width:48px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px;display:grid;place-items:center}.zb svg{width:21px}.zb [aria-disabled=true]{opacity:.45}.zb [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.gt{touch-action:pan-x pan-y}.gb,.gp{container-type:inline-size}@container (max-width:72px){.gt.sm .gb span,.gt.sm .gp span{visibility:hidden}}.gr .gn{align-self:stretch;box-shadow:-3px 0 0 var(--paper)}
+
 /* gear */
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 10px;padding:14px 12px 20px}.gg li{font-size:15px;line-height:1.3;--kit:#c3ced6;--kit2:#7a8c99;--line:#17222c;scroll-margin-top:120px}.gg .pic{position:relative;display:grid;place-items:center;background:var(--paper);border-radius:14px;aspect-ratio:4/3;margin-bottom:7px;padding:10px}.gg svg{width:100%;max-height:100%}@media (prefers-color-scheme:dark){.gg li{--kit:#7f909d;--kit2:#55646f;--line:#e9eef1}}.gg em{position:absolute;right:9px;top:7px;font-style:normal;font-weight:700;font-size:14px}.gg b{font-weight:500;display:block}.gg small{font-size:14px;color:var(--mute);display:block}.pg{margin:28px -8px 0;background:var(--soft);border-radius:20px;scroll-margin-top:10px}.top+.pg{margin-top:18px}.pg>p{color:var(--ink2);padding:14px 16px 18px}.ph{position:sticky;top:0;z-index:2;background:var(--paper)}.ph>div{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;background:var(--ses);color:#fff;border-radius:20px 20px 0 0}.ph i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#17222c;font-style:normal;font-size:19px;font-weight:750}.ph i{--kit:#c3ced6;--kit2:#7a8c99;--line:#17222c}.ph svg{width:30px;height:30px}.ph h2{font-size:21px;color:inherit}.ph p{margin-left:auto;font-size:14px;line-height:1.25;text-align:right}.found .pic{background:var(--vid)}.top{padding-top:18px;display:flex}
 
@@ -345,6 +348,7 @@ const chart=d=>{const B=ALL.filter(b=>b.d===d),S=Math.floor(B[0].s),E=Math.ceil(
 const pr=B.map(b=>{let l=lanes.findIndex(e=>e<=b.s+.01);if(l<0)l=lanes.length;lanes[l]=b.e;return `<button type="button" class="gp" style="--s:${b.s-S};--l:${b.e-b.s};--n:${l}" data-go="e-${b.id}" aria-label="${esc(b.title)}, ${vtime(b)}"><span>${esc(b.title)}</span></button>`}).join('');
 const rows=PPL.map(p=>p[0]).sort((a,b)=>(b===ME)-(a===ME)).map(p=>[p,segs(p,d)]).filter(([p,s])=>p!=='phil'||s.length),ks=new Set(rows.flatMap(r=>r[1].map(x=>kind(x.j))));if(!ks.has(hi))hi='';
 return `<div class="lgd" role="group" aria-label="Job colors. Tap one to pick it out">${KO.filter(k=>ks.has(k)).map(k=>`<button type="button" data-act="hi" data-k="${k}" aria-pressed="${hi===k}"><i class="k-${k}"></i>${KN[k]}</button>`).join('')}</div>
+<div class="zb" role="group" aria-label="Zoom the chart"><button type="button" data-act="zg" data-k="out" aria-label="Zoom out">${line(LI.minus,2.2)}</button><button type="button" data-act="zg" data-k="in" aria-label="Zoom in">${line(LI.plus,2.2)}</button><button type="button" data-act="zg" data-k="fit">Whole day</button></div>
 <div class="gt" style="--n:${E-S}" tabindex="0" role="region" aria-label="Who is on what, ${LONG[dayN(d)[0]]}"><div class="gi"><div class="gr h"><div class="gn"></div><div class="tk">${Array.from({length:E-S},(_,i)=>`<span class="hr2" style="--s:${i}">${clk(S+i).replace(':00','')}</span>`).join('')}</div></div>
 <div class="gr" style="height:${lanes.length*48}px"><div class="gn">Program</div><div class="tk">${pr}</div></div>
 ${rows.map(([p,s])=>`<div class="gr${p===ME?' you':''}"><button type="button" class="gn" data-go="person-${p}">${esc(pn1(p))}</button><div class="tk">${s.map(g=>`<button type="button" class="gb k-${kind(g.j)}${abs(d,g.e)<=t?' past':''}${hi&&kind(g.j)!==hi?' dim':''}" style="--s:${g.s-S};--l:${g.e-g.s}" data-go="e-${g.b}" aria-label="${esc(pn1(p))}, ${span(g.s,g.e)}: ${esc(g.j)}" title="${esc(g.j)}, ${span(g.s,g.e)}"><span>${esc(g.j)}</span></button>`).join('')}</div></div>`).join('')}
@@ -354,6 +358,24 @@ return `<nav class="wk" aria-label="Days">${DAYS.map(([k,n,s])=>`<button type="b
 <div class="dh"><h2>${LONG[h]}<small>${SUBD[d]}</small></h2>${seg([['day',ME?'My day':'Day'],['all','Everyone']],MODE,'mode')}</div>
 <div class="two"><div class="tl"${MODE==='day'?'':' style="display:none"'}>${evs(ALL.filter(b=>b.d===d))}</div><div class="ch"${MODE==='all'?'':' style="display:none"'}>${chart(d)}</div></div>
 <p class="foot">${d<28?'The sheet only names a few jobs on the retreat days. ':''}${SRC}</p>${!demo&&T()<abs(26,13)?'<button type="button" class="tb" data-act="demo">See how it looks live</button>':''}`};
+
+/* Zoom for the Everyone chart: --h is how wide one hour is. ZH 0 = the normal size, ZF = whole day on screen. */
+let ZH=0,ZF=false,PINCH=0,zraf=0;
+const gBox=()=>document.querySelector('main .gt'),gHours=g=>+g.style.getPropertyValue('--n'),gX0=g=>g.querySelector('.tk').getBoundingClientRect().left-g.getBoundingClientRect().left+g.scrollLeft;
+const gFit=g=>Math.max(8,(g.clientWidth-gX0(g)-parseFloat(getComputedStyle(g).paddingRight)-2)/gHours(g)),gNow=g=>g.querySelector('.tk').getBoundingClientRect().width/gHours(g);
+const gSet=(g,h,at)=>{if(!g||!g.clientWidth)return;const x0=gX0(g),old=gNow(g),a=at??(x0+g.clientWidth)/2,t=(g.scrollLeft+a-x0)/old;h=Math.max(gFit(g),Math.min(240,h));g.style.setProperty('--h',h+'px');g.scrollLeft=t*h+x0-a;ZH=h;g.classList.toggle('sm',h<56);const k=Math.max(1,Math.ceil(50/h));g.querySelectorAll('.hr2').forEach((x,i)=>x.hidden=i%k>0);
+const b=[...document.querySelectorAll('main .zb button')],lo=h<=gFit(g)+.5;if(b[2]){b[0].setAttribute('aria-disabled',lo);b[1].setAttribute('aria-disabled',h>=239.5);b[2].setAttribute('aria-pressed',lo)}};
+const gGo=k=>{const g=gBox();if(!g||!g.clientWidth)return;cancelAnimationFrame(zraf);const a=gNow(g),b=Math.max(gFit(g),Math.min(240,k==='fit'?0:a*(k==='in'?1.6:1/1.6)));ZF=k==='fit'||k==='out'&&b<=gFit(g)+.5;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return gSet(g,b);
+const t0=performance.now(),st=t=>{const q=Math.min(1,(t-t0)/200),e=1-(1-q)**3;if(!g.isConnected)return;gSet(g,a*(b/a)**Math.max(0,e));if(q<1)zraf=requestAnimationFrame(st)};zraf=requestAnimationFrame(st)};
+const gWire=g=>{if(!g.clientWidth)return;if(ZF||ZH)gSet(g,ZF?0:ZH);else{gSet(g,gNow(g));g.style.removeProperty('--h');ZH=0}let d0=0,h0=0;
+const two=e=>{const[a,b]=e.touches;return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,(a.clientX+b.clientX)/2-g.getBoundingClientRect().left]};
+g.addEventListener('touchstart',e=>{if(e.touches.length===2){cancelAnimationFrame(zraf);PINCH=1;d0=two(e)[0];h0=gNow(g)}},{passive:true});
+let mx=null;g.addEventListener('touchmove',e=>{if(!PINCH||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const[d,x]=two(e);if(mx!==null)g.scrollLeft-=x-mx;mx=x;ZF=false;gSet(g,h0*d/d0,x)},{passive:false});
+const end=e=>{if(e.touches.length<2){PINCH=0;mx=null}};g.addEventListener('touchend',end);g.addEventListener('touchcancel',end);
+for(const n of['gesturestart','gesturechange'])g.addEventListener(n,e=>e.preventDefault(),{passive:false});
+g.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();ZF=false;gSet(g,gNow(g)*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX-g.getBoundingClientRect().left)},{passive:false});
+g.addEventListener('keydown',e=>{const k={'+':'in','=':'in','-':'out','0':'fit'}[e.key];if(k&&!e.metaKey&&!e.ctrlKey){e.preventDefault();gGo(k)}})};
+addEventListener('resize',()=>{const g=gBox();if(g&&g.clientWidth&&(ZF||ZH))gSet(g,ZF?0:ZH)});
 
 /* ---- one event ---- */
 const hEv=b=>{const j=ME?job(ME,b):'';return{k:j?kind(j):'ink',h:`${topRow(back(dayN(b.d)[0],LONG[dayN(b.d)[0]]))}<h1>${esc(b.title)}</h1><p class="w">${vtime(b)}${isOn(b)&&!b.open?`, ${hm(abs(b.d,b.e)-T())} left`:''}${b.p?'<br>Room not known yet':''}</p>`}};
@@ -503,7 +525,7 @@ const b=V.startsWith('e-')&&blk(V.slice(2)),p=V.startsWith('person-')&&V.slice(7
 document.documentElement.className='k-'+h.k;$('hd').innerHTML=h.h;
 m.innerHTML=isDay(V)?rDay(V):b?rEv(b):p?rPer(p):V==='people'?rPpl():V.startsWith('team')?rGear(V):V==='guide'?rGuide():V==='info'?rInf():INFO[V][1]();
 $('bar').querySelectorAll('button').forEach(x=>x.dataset.k===grp(V)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
-const n=m.querySelector('.gt');if(n){n.dataset.v=V;const l=n.querySelector('.nl');n.scrollLeft=sx>=0?sx:l?Math.max(0,l.offsetLeft-n.clientWidth/2):0}
+const n=m.querySelector('.gt');if(n){n.dataset.v=V;gWire(n);const l=n.querySelector('.nl');n.scrollLeft=sx>=0?sx:l?Math.max(0,l.offsetLeft-n.clientWidth/2):0}
 if(k)[...document.querySelectorAll('#hd button,#hd select,main button')].find(x=>key(x)===k)?.focus({preventScroll:true})};
 const spots=new Map();
 const show=(h,o={})=>{h=okV(h||'');if(h==='maps'){show('info',{first:location.hash==='#maps'});return openMap('g')}const same=h===V,m=$('main');if(V)spots.set(V,scrollY);V=h;const hs='#'+h;if(!o.pop&&location.hash!==hs)try{history[o.first?'replaceState':'pushState'](null,'',hs)}catch(e){}
@@ -513,6 +535,7 @@ if(b.closest('#bar'))return show(BAR.find(x=>x[0]===d.k)[2]());
 if(d.go)return show(d.go,{day:b.closest('.wk')&&isDay(V),focus:!b.closest('.wk')&&e.detail===0});
 if(d.act==='go')show(d.k,{day:1});
 if(d.act==='mode'){MODE=d.k;keep('hc-team-view',MODE);paint()}
+if(d.act==='zg')gGo(d.k);
 if(d.act==='hi'){hi=hi===d.k?'':d.k;paint()}
 if(d.act==='fit'){fit=d.k;paint()}
 if(d.act==='demo'){demo=demo?0:abs(29,9.75)-Date.now();LD=today();show(demo?'tue':today());paint();scrollTo(0,0)}
@@ -521,7 +544,7 @@ if(d.act==='table')openMap('c');
 if(d.act==='map')openMap(d.k,d.r?+d.r:-1);
 if(d.act==='search')openSearch()});
 document.addEventListener('change',e=>{if(e.target.id!=='me')return;ME=e.target.value;keep('hc-team-me',ME);if(ME&&MODE==='all'&&innerWidth<900){MODE='day';keep('hc-team-view',MODE)}paint()});
-let LD=today();setInterval(()=>{if(document.hidden||$('md').open||$('sd').open||document.activeElement?.id==='me')return;const n=today(),o=LD;LD=n;if(n!==o&&V===o)return show(n);if(Math.floor(T()/6e4)!==MIN&&!['info','team','guide'].includes(grp(V)))paint()},5000);
+let LD=today();setInterval(()=>{if(document.hidden||PINCH||$('md').open||$('sd').open||document.activeElement?.id==='me')return;const n=today(),o=LD;LD=n;if(n!==o&&V===o)return show(n);if(Math.floor(T()/6e4)!==MIN&&!['info','team','guide'].includes(grp(V)))paint()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V&&!$('md').open&&!$('sd').open)paint()});
 
 /* ---- search ---- */
