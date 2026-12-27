@@ -91,6 +91,8 @@ li:not(:last-child)>.ev>.cap::after{content:"";position:absolute;left:25px;top:c
 .zb{display:flex;gap:8px;margin:2px 0 12px}.zb button{min-width:48px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px;display:grid;place-items:center}.zb svg{width:21px}.zb [aria-disabled=true]{opacity:.45}.zb [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .gt{touch-action:pan-x pan-y}.gb,.gp{container-type:inline-size}@container (max-width:72px){.gt.sm .gb span,.gt.sm .gp span{visibility:hidden}}.gr .gn{align-self:stretch;box-shadow:-3px 0 0 var(--paper)}
 
+a.rw{color:inherit;text-decoration:none}a.tb{display:inline-flex;align-items:center;text-decoration:none}
+
 /* gear */
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 10px;padding:14px 12px 20px}.gg li{font-size:15px;line-height:1.3;--kit:#c3ced6;--kit2:#7a8c99;--line:#17222c;scroll-margin-top:120px}.gg .pic{position:relative;display:grid;place-items:center;background:var(--paper);border-radius:14px;aspect-ratio:4/3;margin-bottom:7px;padding:10px}.gg svg{width:100%;max-height:100%}@media (prefers-color-scheme:dark){.gg li{--kit:#7f909d;--kit2:#55646f;--line:#e9eef1}}.gg em{position:absolute;right:9px;top:7px;font-style:normal;font-weight:700;font-size:14px}.gg b{font-weight:500;display:block}.gg small{font-size:14px;color:var(--mute);display:block}.pg{margin:28px -8px 0;background:var(--soft);border-radius:20px;scroll-margin-top:10px}.top+.pg{margin-top:18px}.pg>p{color:var(--ink2);padding:14px 16px 18px}.ph{position:sticky;top:0;z-index:2;background:var(--paper)}.ph>div{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;background:var(--ses);color:#fff;border-radius:20px 20px 0 0}.ph i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#17222c;font-style:normal;font-size:19px;font-weight:750}.ph i{--kit:#c3ced6;--kit2:#7a8c99;--line:#17222c}.ph svg{width:30px;height:30px}.ph h2{font-size:21px;color:inherit}.ph p{margin-left:auto;font-size:14px;line-height:1.25;text-align:right}.found .pic{background:var(--vid)}.top{padding-top:18px;display:flex}
 
@@ -380,7 +382,7 @@ addEventListener('resize',()=>{const g=gBox();if(g&&g.clientWidth&&(ZF||ZH))gSet
 /* ---- one event ---- */
 const hEv=b=>{const j=ME?job(ME,b):'';return{k:j?kind(j):'ink',h:`${topRow(back(dayN(b.d)[0],LONG[dayN(b.d)[0]]))}<h1>${esc(b.title)}</h1><p class="w">${vtime(b)}${isOn(b)&&!b.open?`, ${hm(abs(b.d,b.e)-T())} left`:''}${b.p?'<br>Room not known yet':''}</p>`}};
 const rEv=b=>{const g=jobsOf(b),mine=ME&&job(ME,b),w=mine?g.find(x=>x[1].includes(ME))[1].filter(p=>p!==ME).map(pn1):[],none=b.quiet?[]:PPL.filter(p=>p[0]!=='phil'&&!job(p[0],b)).map(p=>p[1]);
-return `${b.sub?`<p class="lead">${esc(b.sub)}</p>`:''}${mine?`<h2 class="s">Your job: ${esc(mine)}${w.length?`, with ${esc(list(w))}`:''}</h2>`:''}${b.id==='r2'?'<button type="button" class="tb" data-go="camera">See the camera training plan</button>':''}
+return `${b.sub?`<p class="lead">${esc(b.sub)}</p>`:''}${mine?`<h2 class="s">Your job: ${esc(mine)}${w.length?`, with ${esc(list(w))}`:''}</h2>`:''}${b.id==='r2'?'<button type="button" class="tb" data-go="camera">See the camera training plan</button>':''}${/rules video/i.test(b.title)?'<a class="tb" href="script/">Open the script and shot list</a>':''}
 ${g.length?`<ol class="ls nb">${g.map(([j,ps])=>`<li class="cr">${tile(kind(j))}<div><h3>${ps.map((p,i)=>`${i?i===ps.length-1?' and ':', ':''}<button type="button" class="nm" data-go="person-${p}">${esc(pn1(p))}</button>`).join('')}</h3><p>${esc(j)}</p></div></li>`).join('')}</ol>`:'<p class="lead">The team sheet lists no jobs for this time.</p>'}${none.length&&g.length?`<p class="foot">Nothing listed for ${esc(list(none))}.</p>`:''}`};
 
 /* ---- people ---- */
@@ -401,7 +403,7 @@ const rGear=v=>`<div class="top">${seg([['team','By person'],['team-type','By ty
 
 /* ---- info ---- */
 const hInf=k=>k?{k:'ink',h:`${topRow(back('info','Info'))}<h1>${INFO[k][0]}</h1><p class="w">${INFO[k][3]}</p>`}:{k:'ink',h:`${topRow()}<h1>Info</h1><p class="w">The map, training and how we work</p>`};
-const rInf=()=>`<ol class="ls">${Object.entries(INFO).map(([k,i])=>`<li><button type="button" class="rw" data-go="${k}">${tile('ses',line(LI[i[4]],2))}<div><h3>${i[0]}</h3><p>${i[3]}</p></div></button></li>`).join('')}</ol>`;
+const rInf=()=>`<ol class="ls"><li><a class="rw" href="script/">${tile('ses',line('<path d="M6 3h8l4 4v14H6zM9.500 11h5M9.500 15h5"/>',2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li>${Object.entries(INFO).map(([k,i])=>`<li><button type="button" class="rw" data-go="${k}">${tile('ses',line(LI[i[4]],2))}<div><h3>${i[0]}</h3><p>${i[3]}</p></div></button></li>`).join('')}</ol>`;
 
 /* ===== Info pages, team version only ===== */
 const steps=(l,c)=>`<ol class="st2${c?' fc':''}">${l.map(([h,p,x])=>`<li${x?` data-l="${x}"`:''}><b>${h}</b><span>${p}</span></li>`).join('')}</ol>`;
@@ -551,6 +553,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V&&!$('md
 ALL.forEach(b=>add({name:b.title,ic:bi(b),kd:'ses',where:`${LONG[dayN(b.d)[0]]}, ${vtime(b)}`,note:b.sub,go:()=>show('e-'+b.id)},SUBD[b.d]));
 PPL.forEach(([id,n,full,role])=>add({name:n,ic:ROLE[id]?.[0]||'oth',kd:ROLE[id]?.[0]||'oth',where:role,go:()=>show('person-'+id)},full+' '+[...new Set(ALL.map(b=>job(id,b)))].join(' ')+(id==='min'?' sd card cards backup dit':'')));
 add({name:'Room basics',li:'guide',where:'SD card steps, card table and gear table',go:()=>show('guide')},'guide sd card cards backup min box complete format ssd archive');
+add({name:'Rules video script',li:'map',where:'Shots, lines and takes',go:()=>location.assign('script/')},'script desk shot list scenes lines director editor takes prompter spider-man peter');
 for(const k in INFO)add({name:INFO[k][0],li:INFO[k][4],where:INFO[k][3],go:()=>show(k)},INFO[k][2]);
 PLACES.forEach(([h,p])=>add({name:h,li:'bed',where:p,go:()=>show('hotel')}));
 for(const f in MAPS)MAPS[f].t.forEach((r,i)=>add({name:r[0]==='Cattle Barons'?'Media room (Cattle Barons)':r[0],li:'map',where:`On the ${FLN[f].toLowerCase()} map`,go:()=>openMap(f,i)},'room map'));
