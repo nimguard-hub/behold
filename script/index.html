@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Script desk</title>
+<meta name="description" content="Shots, takes and lines for the rules video.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Script desk">
+<meta property="og:description" content="Shots, takes and lines for the rules video.">
+<meta name="theme-color" content="#17222c">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light;--top:#17222c;--ink:#17222c;--page:#fff;--dim:#55616b;--soft:#eef1f2;--line:#dfe3e6;--red:#c4212f;--on:#fff;--good:#17704f;--goodbg:#e1f3ea;--warn:#fdf1cd;--gon:#fff;--foc:#1d73b5}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--top:#24313c;--ink:#f1f4f5;--page:#141b21;--dim:#a9b5be;--soft:#222c34;--line:#35424d;--red:#ff8a90;--on:#26090c;--good:#6fd3a9;--goodbg:#17382c;--warn:#3f3617;--gon:#06231a;--foc:#8cc8f5}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}h1,h2,h3{letter-spacing:-.015em;line-height:1.15}
+button,select{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--soft);font-weight:600;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4}
+input[type=text],input[type=search],input[type=date],input[type=number],textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--dim);border-radius:12px;background:var(--page)}
+textarea{resize:vertical;display:block}
+.go{background:var(--red);color:var(--on)}.ok{background:var(--good);color:var(--gon)}
+.txt{background:none;padding:8px 10px;color:var(--dim)}
+:focus-visible{outline:3px solid var(--foc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{color:var(--dim)}.small{font-size:14px}
+.sg{display:flex;background:var(--soft);border-radius:12px;padding:3px;width:fit-content;max-width:100%}.sg button{min-height:42px;padding:6px 14px;border-radius:9px;background:none;color:var(--dim);font-size:15px}.sg [aria-pressed=true]{background:var(--page);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+#hd{background:var(--top);color:#fff;padding:max(14px,env(safe-area-inset-top)) max(20px,4vw) 46px}
+#hd :focus-visible{outline-color:#fff}
+.bar,.hero,main{max-width:1240px;margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.bar h1{font-size:19px;font-weight:700}
+#tabs{display:flex;gap:4px}#tabs button{display:flex;align-items:center;gap:8px;background:none;color:inherit;opacity:.8;padding:8px 14px}#tabs [aria-current]{background:#ffffff24;opacity:1}#tabs svg{width:21px}
+#msg{font-size:14px;opacity:.85;margin-inline-start:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;padding-top:18px}
+.hero h2{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.hero p{font-size:18px;font-weight:500;margin-top:8px}
+.hero .hb button{background:#ffffff24;color:#fff}
+.pb{grid-column:1/-1;height:10px;border-radius:5px;background:#ffffff40;margin-top:14px;overflow:hidden;max-width:560px}.pb i{display:block;height:100%;background:#fff;border-radius:5px}
+main{position:relative;margin-top:-26px;background:var(--page);border-radius:26px 26px 0 0;padding:20px max(20px,2vw) 120px;min-height:60vh}
+@media(min-width:1240px){main{padding-inline:32px}}
+
+/* film */
+#strip{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 20px;padding:4px 20px 8px}
+#strip button{flex:0 0 auto;width:176px;text-align:start;padding:10px 14px;display:block;border:2px solid transparent;line-height:1.25}
+#strip b{display:block;font-size:17px}#strip span{display:block;font-size:14px;font-weight:500;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#strip [aria-current]{border-color:var(--red);background:var(--page)}#strip .f b{color:var(--good)}
+.need{background:var(--warn);border-radius:14px;padding:12px 16px;margin-bottom:16px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+#fseg{display:none;margin-bottom:16px}
+h3{font-size:21px;font-weight:700;margin-bottom:10px}
+.sh{border-top:1px solid var(--line)}.sh:first-child{border-top:0}
+.sh>button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;width:100%;background:none;text-align:start;padding:12px 0;border-radius:0;font-weight:500;align-items:start}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}.num svg{width:20px}
+.sh .t{font-size:17px;line-height:1.35;padding-top:6px;overflow-wrap:anywhere}.sh .t small{display:block;font-size:14px;color:var(--dim);margin-top:2px}
+.dn .num{background:var(--goodbg);color:var(--good)}.dn .t{color:var(--dim)}.dn .t small{color:var(--good);font-weight:600}
+.cur{border:2px solid var(--red)!important;border-radius:18px;padding:2px 14px 14px;margin:6px -14px}.cur+.sh{border-top:0}
+.cur .num{background:var(--red);color:var(--on)}.cur .t{font-weight:700;font-size:20px;color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big button{min-height:60px;font-size:18px}
+.tk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tk button{min-height:44px;padding:6px 12px;font-size:15px}.tk [aria-pressed=true]{background:var(--goodbg);color:var(--good)}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;margin-top:12px}.fx label,.lab{font-size:14px;font-weight:600;display:grid;gap:4px}
+.addf{display:flex;gap:8px;margin-top:14px}.addf button{flex:none}
+.done{display:grid;gap:10px;margin-top:22px}.done button{min-height:54px;font-size:17px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;flex:none;accent-color:var(--good)}.ck label{flex:1;padding:8px 0;overflow-wrap:anywhere}.ck input:checked+label{color:var(--dim);text-decoration:line-through}
+.blk{margin-bottom:28px}.who{display:flex;flex-wrap:wrap;gap:4px 22px}.who li{padding:3px 0;font-size:17px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.lh h3{margin:0}
+.sheet{font:17px/1.45 "Courier Prime",Courier,monospace;max-width:640px;overflow-wrap:anywhere}
+.sheet p{margin:0 0 14px}.sheet .head{font-weight:700}.sheet .dir,.sheet i{color:var(--dim);font-style:italic}.sheet .cue{text-align:center;font-weight:700;margin:18px 0 2px}.sheet .say{padding-inline:9%}
+
+/* edit */
+.sc{border-top:1px solid var(--line)}.sc:first-child{border-top:0}
+.sc summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;cursor:pointer;list-style:none;min-height:64px}.sc summary::-webkit-details-marker{display:none}
+.sc summary{scroll-margin-top:76px}.sc .n{font-size:28px;font-weight:700;letter-spacing:-.03em}.sc b{display:block;font-size:18px;line-height:1.25}.sc summary span span{display:block}
+.st{font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--dim);white-space:nowrap}.st.ready{background:var(--red);color:var(--on)}.st.cutting{background:var(--warn);color:var(--ink)}.st.cut{background:var(--goodbg);color:var(--good)}
+.in{padding:0 0 26px 66px}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:2px 20px;padding:12px 0;border-top:1px solid var(--line)}.lg p{overflow-wrap:anywhere}.lg .u{font-weight:700;color:var(--good)}.lg .m{font-weight:700;color:var(--red)}.lg .o{color:var(--dim)}.lg q{quotes:none;grid-column:1/-1;background:var(--warn);border-radius:10px;padding:8px 12px;margin-top:6px}
+
+/* script */
+.two{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:start;margin-top:18px}.two.solo{grid-template-columns:minmax(0,1fr)}
+aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding:4px}
+#q{margin-bottom:10px}#list{display:grid;gap:4px;margin-bottom:12px}
+#list button{text-align:start;background:none;padding:10px 12px;font-weight:500}#list button[aria-current=true]{background:var(--soft)}#list b{display:block}#list span{font-size:14px;color:var(--dim)}
+#title{background:none;padding:4px 0;font-size:30px;font-weight:700;letter-spacing:-.02em;border-radius:0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.meta label{display:grid;gap:4px;font-size:14px;font-weight:600}.meta select{width:100%}
+#body,#rbody{min-height:440px;font:17px/1.5 "Courier Prime",Courier,monospace;padding:16px}
+#ed .sheet{margin-top:24px}
+.scene{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.rule{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,280px);gap:8px 24px;padding:20px 0;border-top:1px solid var(--line)}.rule>b{font-size:44px;line-height:1;letter-spacing:-.03em}.rule h3{margin:6px 0}.rule li{padding:2px 0}.rule .sub{padding-inline-start:18px;color:var(--dim)}
+.links{display:grid;gap:6px;align-content:start}.links button{text-align:start;font-size:15px}.links p{color:var(--red);font-weight:600}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 24px;margin:16px 0}
+details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--dim)}
+
+dialog{border:0;border-radius:22px;background:var(--page);color:var(--ink);padding:22px;width:min(560px,calc(100vw - 24px));max-height:88vh}dialog::backdrop{background:#000a}
+#plan li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}#plan li button{padding:8px 10px}
+#toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:14px;z-index:9}#toast button{background:none;text-decoration:underline;margin-inline-start:6px}
+@media(max-width:900px){#fseg{display:flex}.cols{grid-template-columns:minmax(0,1fr)}.cols>[data-off]{display:none}}
+@media(max-width:760px){
+#tabs{position:fixed;inset:auto 0 0;z-index:5;background:var(--page);color:var(--ink);border-top:1px solid var(--line);padding:4px 8px env(safe-area-inset-bottom);justify-content:space-around}#tabs button{flex-direction:column;gap:1px;font-size:14px;padding:6px 18px;color:var(--dim);opacity:1}#tabs [aria-current]{background:none;color:var(--ink)}
+.hero{grid-template-columns:minmax(0,1fr);padding-top:8px;position:relative}.hero h2{font-size:30px}.hero p{font-size:16px;margin-top:6px}#pb{position:absolute;top:0;inset-inline-end:0}.hero:has(#pb) p:first-child{min-height:40px;padding-inline-end:140px;display:flex;align-items:center}.pb{margin-top:6px}
+#hd{padding-bottom:40px}main{padding-top:14px}#strip{margin-bottom:10px}#strip button{padding:8px 12px;width:150px}#shots .lh:first-child{display:none}#fseg{margin-bottom:10px}
+#plan li{grid-template-columns:48px 48px minmax(0,1fr)}#plan li span{grid-column:1/-1}#plan li .txt{justify-self:end}#toast{inset:max(12px,env(safe-area-inset-top)) 16px auto}
+.two{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static;max-height:none}.rule{grid-template-columns:40px minmax(0,1fr)}.rule>b{font-size:32px}.links{grid-column:2}
+.sc summary{grid-template-columns:40px minmax(0,1fr) auto;gap:8px}.sc .n{font-size:22px}.in{padding-inline-start:0}.lg{grid-template-columns:minmax(0,1fr)}.st{padding:6px 10px}}
+</style></head><body>
+<header id="hd"><div class="bar"><h1>Script desk</h1><p id="msg" role="status">Loading…</p><nav id="tabs" aria-label="Main sections">
+<button data-t="film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v10H3zM3 10l1-5 17-1-1 6M9 4.800 7.500 10M15 4.400 13.500 10"/></svg>Film</button>
+<button data-t="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 7.700 20 17M8.500 16.300 20 7"/></svg>Edit</button>
+<button data-t="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9.500 11h5M9.500 15h5"/></svg>Script</button></nav></div>
+<div class="hero" id="hero"></div></header>
+<main>
+<section id="v-film" hidden><div id="strip" role="group" aria-label="Today's filming order"></div><div id="fseg" class="sg" role="group" aria-label="Show"></div><div class="cols"><div id="shots"></div><div><div id="crew"></div><div id="lines0"></div></div></div></section>
+<section id="v-edit" hidden><div id="eseg" class="sg" role="group" aria-label="Show scenes"></div><div id="elist" style="margin-top:14px"></div></section>
+<section id="v-script" hidden><div id="sseg" class="sg" role="group" aria-label="Script pages"></div><div class="two" id="two">
+<aside><input id="q" type="search" placeholder="Search" aria-label="Search scripts"><div id="list"></div></aside>
+<div>
+<div id="v-rules" hidden><div id="rview"></div></div>
+<div id="v-whole" hidden><div class="lh"><p id="wstat"></p><div class="row"><button id="wread" class="go">Read it all</button><button id="wcopy" class="txt">Copy</button></div></div><div id="wsheet"></div></div>
+<div id="ed" hidden><button id="bk" class="txt" style="padding-inline-start:0">Back to all</button>
+<h2 id="title"></h2><p id="sinfo" class="dim" style="margin-top:4px"></p>
+<div class="row" style="margin:14px 0"><button id="read" class="go">Read it</button><button id="copy" class="txt">Copy</button><p id="verdict" class="dim"></p></div>
+<div id="sheet" class="sheet"></div></div>
+</div></div></section>
+</main>
+<dialog id="pl" aria-labelledby="plh"><div class="lh"><h2 id="plh">Plan the day</h2><button id="plx">Done</button></div><div id="plan"></div></dialog>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh"></h2><p id="askp" style="margin:12px 0 18px"></p><div class="big"><button id="askk">Keep mine</button><button id="askr" class="go">Use the new one</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<style>
+#rd{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:0;margin:0;background:#000;color:#fff}
+#stage{height:100%;display:flex;flex-direction:column;background:#000;color:#fff;--red:#ff8a90;--on:#26090c;--ink:#fff;--page:#000;--soft:#2a2a2a;--dim:#a8a8a8}
+#view{flex:1;overflow-y:auto;position:relative;scrollbar-width:none}#view.flip{transform:scaleX(-1)}
+#lines{font:700 var(--fs,44px)/1.3 Figtree,sans-serif;max-width:1000px;margin:auto;padding:0 28px;overflow-wrap:break-word}
+#lines p{margin:0 0 .6em}#lines .cue{font-size:.5em;color:var(--red);margin:0}#lines .head,#lines .dir,#lines i{font-size:.55em;font-weight:400;font-style:italic;color:var(--dim)}
+#lines .other{opacity:.4}#lines.clean .head,#lines.clean .dir,#lines.clean i{display:none}
+#mark{position:absolute;left:0;top:30%;border:12px solid transparent;border-left-color:var(--red);pointer-events:none}
+#count{position:absolute;inset:0;display:grid;place-items:center;font-size:160px;font-weight:800;background:#000c}
+#wrap{flex:1;position:relative;display:flex;min-height:0}
+#bar{padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid #555;gap:8px 14px}
+#bar label{font-size:14px;display:flex;gap:8px;align-items:center;min-height:44px}
+#bar input[type=range]{width:110px;accent-color:#ff8a90}#bar input[type=checkbox]{width:22px;height:22px;accent-color:#ff8a90}
+#clock{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;min-width:96px}
+</style>
+<dialog id="rd" aria-label="Reader"><div id="stage">
+<div id="wrap"><div id="view" tabindex="0" aria-label="Script lines"><div id="lines"></div></div><div id="mark"></div><div id="count" hidden></div></div>
+<div id="bar" class="row">
+<button id="play" class="go">Start</button><button id="again">Restart</button><span id="clock"></span>
+<label>Length <input id="dur" type="range" min="10" max="180"><span id="durv"></span></label>
+<label>Text <input id="fs" type="range" min="24" max="90"></label>
+<label>My role <select id="role"></select></label>
+<label><input id="clean" type="checkbox">Lines only</label>
+<label><input id="flip" type="checkbox">Mirror</label>
+<button id="full">Full screen</button><button id="close">Close</button>
+</div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const WPS=3; // brisk comic delivery
+const LS='script-desk-public',RID='rules-outline',TABS=['film','edit','script'];
+let items=new Map(),loaded=false;
+let prefs={fs:44,flip:false,clean:false};try{Object.assign(prefs,JSON.parse(localStorage.getItem(LS)||'{}'))}catch{}
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(prefs))}catch{}};
+const say=t=>$('msg').textContent=t;
+let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS.includes(prefs.tab5)?prefs.tab5:'film';
+let day=null,scn=null,shot=null,part='shots',filt='all',sub='scenes',cur=null,openE=new Set();
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
+
+/* ---- the scripts ---- */
+const order=(a,b)=>String(a.title||'').localeCompare(String(b.title||''),undefined,{numeric:true}); // scenes stay in number order
+const group=s=>s.id===RID?'rules':s.id.startsWith('day-')?'day':s.group||(/^scene/i.test(s.id)||/^scene\b/i.test(s.title||'')?'script':'my-parts');
+const inTab=t=>[...items.values()].filter(s=>group(s)===t).sort(order);
+const info=s=>{const t=s.title||'Untitled',m=t.match(/^Scene (\w+):\s*(.*)$/i),p=t.match(/^My part (\w+):\s*(.*)$/i);let name=(m||p)?.[2]||t;const r=name.match(/\(Rule (\d+)\)/i)?.[1];name=name.replace(/\s*\([^()]*\)\s*$/,'')||t;return{n:m?.[1]||p?.[1]||'',name,rule:r,label:m?'Scene '+m[1]:p?'My part '+p[1]:t}};
+function parse(t){
+  const out=[];let who='';
+  for(const raw of String(t||'').split(/\r?\n/)){
+    const l=raw.trim();if(!l)continue;let m;
+    if(/^#+ /.test(l)){out.push({k:'head',t:l.replace(/^#+ /,'')});who=''}
+    else if(/^(INT|EXT|CUT|SMASH|FADE)\b[^a-z]*$/.test(l)){out.push({k:'head',t:l});who=''}
+    else if(/^\([^()]*\)$/.test(l))out.push({k:'dir',t:l});
+    else if(m=l.match(/^([A-Z][A-Z0-9 .'\-]{0,30}):\s*(.*)$/)){who=m[1];out.push({k:'cue',t:who,who});if(m[2])out.push({k:'say',t:m[2],who})}
+    else out.push({k:'say',t:l,who});
+  }
+  return out;
+}
+const html=(t,role)=>parse(t).map(x=>`<p class="${x.k}${role&&x.who&&x.who!==role?' other':''}">${esc(x.t).replace(/\([^()]*\)/g,m=>x.k==='say'?`<i>${m}</i>`:m)}</p>`).join('');
+const words=t=>parse(t).filter(x=>x.k==='say').map(x=>x.t.replace(/\([^()]*\)/g,' ')).join(' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+const beats=t=>(String(t||'').match(/\((?:[^()]*\b)?(?:beat|pause)\b[^()]*\)/gi)||[]).length;
+const secs=t=>Math.round(words(t)/WPS+beats(t));
+const mmss=s=>s<60?s+'s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
+const when=s=>{const h=parse(s.body).find(x=>/^(INT|EXT)/.test(x.t))?.t||'',m=h.match(/[—–-]\s*([^—–-]+)$/);return m&&!/continuous|later/i.test(m[1])?cap(m[1].trim()):''};
+const spot=s=>s.loc||cap((parse(s.body).find(x=>/^(INT|EXT)/.test(x.t))?.t||'').replace(/^(INT|EXT)\.?\s*/,'').replace(/\s*[—–-][^—–-]*$/,''));
+const speakers=s=>[...new Set(parse(s.body).map(x=>x.who).filter(Boolean))].map(cap);
+
+/* ---- shots and takes. A shot is {t:text, d:done, k:[{g:good, at:time}], n:note, c:clip} ---- */
+const sv=x=>{const m=x.t.match(/^(Optional|Before filming):\s*/i);return{tag:m?cap(m[1]):'',opt:/^optional/i.test(x.t),t:m?cap1(x.t.slice(m[0].length)):x.t}};
+function cap1(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+const need=s=>(s.shots||[]).filter(x=>!sv(x).opt),left=s=>need(s).filter(x=>!x.d);
+const clk=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const goods=x=>(x.k||[]).map((k,i)=>k.g?i+1:0).filter(Boolean);
+const useT=x=>{const g=goods(x);return g.length?`Use take ${g.join(' and ')}`:x.d?'Done, no take marked':''};
+const stage=s=>s.cut==='done'?['cut','Cut done']:s.cut==='cutting'?['cutting','Cutting']:s.status==='Filmed'?['ready','Ready to cut']:(s.shots||[]).some(x=>x.d||x.k?.length)?['some','Part filmed']:['none','Not filmed'];
+
+/* ---- draw: only when something changed, never under a finger or a cursor ---- */
+const last={};let down=false,again=0;
+addEventListener('pointerdown',()=>down=true,true);
+for(const e of['pointerup','pointercancel'])addEventListener(e,()=>setTimeout(()=>{down=false;if(again)all()},60),true);
+const typing=v=>{const a=document.activeElement;return a&&v.contains(a)&&a.matches('textarea,input:not([type=checkbox])')};
+function put(id,h){if(last[id]===h)return;const a=document.activeElement?.id,y=$(id).scrollLeft;$(id).innerHTML=last[id]=h;$(id).scrollLeft=y;if(a&&document.activeElement?.id!==a)$(a)?.focus({preventScroll:true})}
+const seg=(id,a,on)=>put(id,a.map(([k,t])=>`<button id="${id}-${k}" data-k="${k}" aria-pressed="${k===on}">${t}</button>`).join(''));
+
+/* ---- film ---- */
+const now=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const days=()=>[...items.values()].filter(s=>group(s)==='day').sort((a,b)=>a.id<b.id?-1:1);
+const nice=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const plan=()=>(items.get(day)?.order||[]).map(i=>items.get(i)).filter(Boolean);
+let guest=null; // a scene opened from a link that isn't on this day's list
+function pickDay(){const ds=days(),t='day-'+now();if(!items.has(day))day=(items.has(t)?t:(ds.find(x=>x.id>t)||ds.at(-1))?.id)||null}
+function film(){
+  pickDay();const p=plan();if(guest&&items.has(guest)&&!p.some(s=>s.id===guest))p.push(items.get(guest));const up=p.find(s=>s.status!=='Filmed'),d=day?.slice(4),dn=!d?'':d===now()?'Today':nice(d);
+  if(!p.some(s=>s.id===scn))scn=(up||p[0])?.id||null;
+  const s=items.get(scn),btn=`<div class="hb"><button id="pb" data-act="plan">${day?'Plan the day':'Plan a day'}</button></div>`;
+  for(const i of['strip','fseg'])$(i).hidden=!s;
+  if(!s){put('hero',`<div><h2>Nothing planned to film</h2><p>Pick the scenes for the day, in the order you'll film them.</p></div>${btn}`);put('shots','');put('crew','');put('lines0','');return}
+  const f=s.status==='Filmed',i=info(s),k=s.shots||[],nd=need(s),lf=left(s),w=when(s);
+  put('hero',`<div><p style="margin:0 0 6px">${f?'Filmed':s===up?'Filming now':'Up later'}, ${esc(i.label)}${dn&&dn!=='Today'?', '+esc(dn):''}</p><h2>${esc(i.name)}</h2><p>${esc(spot(s)||'Location not set')}${w?`. Should look like: ${esc(w.toLowerCase())}`:''}${i.rule?`. Rule ${i.rule}`:''}</p></div>${btn}<div class="pb" role="img" aria-label="${nd.length-lf.length} of ${nd.length} shots done"><i style="width:${nd.length?(nd.length-lf.length)/nd.length*100:f?100:0}%"></i></div>`);
+  put('strip',p.map(x=>{const n=need(x),y=x.status==='Filmed';return`<button id="p-${esc(x.id)}" data-sc="${esc(x.id)}"${x===s?' aria-current="true"':''} class="${y?'f':''}"><b>${esc(info(x).label)}</b><span>${esc(info(x).name)}</span><span>${y?(unsent(x)?'Filmed, not sent':'Filmed, sent'):n.length?`${n.length-left(x).length} of ${n.length} shots`:'No shots yet'}</span></button>`}).join(''));
+  seg('fseg',[['shots','Shots'],['lines','Lines'],['crew','Cast and props']],part);
+  $('shots').toggleAttribute('data-off',part!=='shots');$('crew').parentElement.toggleAttribute('data-off',part==='shots');
+  $('crew').hidden=small.matches&&part!=='crew';$('lines0').hidden=small.matches&&part!=='lines';
+  let c=shot;if(c===null||!k[c])c=f?-1:k.findIndex(x=>!x.d&&!sv(x).opt);
+  const I=esc(s.id),nx=f?p.find(x=>x.status!=='Filmed'):p[p.indexOf(s)+1];
+  put('shots',`${s.ask?`<p class="need"><b>The editor needs:</b> ${esc(s.ask)}</p>`:''}<div class="lh"><h3>Shots</h3><span class="dim">${nd.length?lf.length?`${lf.length} left`:'All done':''}</span></div>
+${k.length?`<ol>${k.map((x,n)=>{const q=sv(x),o=n===c,g=useT(x),t=x.k||[];return`<li class="sh${x.d?' dn':''}${o?' cur':''}"><button id="s-${n}" data-act="shot" data-n="${n}" aria-expanded="${o}"><span class="num">${x.d?TICK:n+1}</span><span class="t">${q.tag&&!o?`<small>${esc(q.tag)}</small>`:''}${esc(q.t)}${x.d?`<small>${esc(g)}</small>`:t.length&&!o?`<small>${t.length} ${t.length>1?'takes':'take'}, none good yet</small>`:o&&q.tag?`<small>${esc(q.tag)}</small>`:''}</span></button>${o?`
+${t.length?`<div class="tk" role="group" aria-label="Takes. Tap one to mark it good or not">${t.map((z,j)=>`<button id="k-${j}" data-act="flip" data-n="${n}" data-j="${j}" aria-pressed="${!!z.g}">Take ${j+1}${z.g?', good':''}</button>`).join('')}<button id="ku" class="txt" data-act="untake" data-n="${n}">Undo last take</button></div>`:''}
+<div class="big"><button id="kn" data-act="bad" data-n="${n}">Go again</button><button id="kg" class="ok" data-act="good" data-n="${n}">Good take</button></div>
+<div class="fx"><label for="sn">Note for the editor<input id="sn" type="text" data-f="n" data-n="${n}" value="${esc(x.n)}" maxlength="300"></label><label for="scl">Clip number<input id="scl" type="text" data-f="c" data-n="${n}" value="${esc(x.c)}" maxlength="40"></label></div>
+<div class="row" style="margin-top:8px"><button id="sd" class="txt" data-act="tick" data-n="${n}">${x.d?'Not done yet':'Mark done without a take'}</button><button id="sr" class="txt" data-act="rm" data-n="${n}">Remove shot</button></div>`:''}</li>`}).join('')}</ol>`:`<p class="dim" style="margin-bottom:12px">This scene has no shot list yet.</p>${parse(s.body).some(x=>x.k==='dir')?'<button id="mk" data-act="make">Start one from the script</button>':''}`}
+<form class="addf" id="af"><input type="text" id="as" placeholder="Add a shot" aria-label="Add a shot" maxlength="300"><button>Add</button></form>
+<label class="lab" for="nt" style="margin-top:20px">Notes on the whole scene<textarea id="nt" rows="2" data-notes="1">${esc(s.notes)}</textarea></label>
+<div class="done">${f?`<p><b>${esc(i.label)} is finished.</b> ${unsent(s)?'Send it so the editor can start.':'If the text did not go through, send it again.'}</p><button id="snd" class="${unsent(s)?'go':''}" data-act="send">${unsent(s)?'Send to the editor':'Send it again'}</button>`:`<button id="fin" class="${lf.length?'':'go'}" data-act="fin">${lf.length?`Finish scene with ${lf.length} ${lf.length>1?'shots':'shot'} missing`:'Finish scene'}</button>${unsent(s)?`<button id="snd" class="txt" data-act="send">Send what we have so far</button>`:''}`}${waiting().length>1?`<button id="sal" data-act="sendall">Send all ${waiting().length} unsent scenes</button>`:''}${f?`<button id="fin" class="txt" data-act="fin">Reopen this scene</button>`:''}${nx?`<button id="nx" class="txt" data-sc="${esc(nx.id)}">Next: ${esc(info(nx).label)}, ${esc(spot(nx)||info(nx).name)}</button>`:''}</div>`);
+  const cs=String(s.cast||'').split(/,\s*(?![^()]*\))/).filter(Boolean);
+  put('crew',`<div class="blk"><h3>Cast</h3><ul class="who">${cs.length?cs.map(x=>`<li>${esc(x)}</li>`).join(''):`<li>${esc(speakers(s).join(', ')||'Not set')}${speakers(s).length?' <span class="dim">(from the script)</span>':''}</li>`}</ul></div>
+<div class="blk"><h3>Bring</h3>${(s.props||[]).map((x,n)=>`<div class="ck"><input type="checkbox" id="pr-${n}" data-pr="${n}"${x.d?' checked':''}><label for="pr-${n}">${esc(x.t)}</label><button class="txt" id="px-${n}" data-act="rmp" data-n="${n}" aria-label="Remove ${esc(x.t)}">Remove</button></div>`).join('')||'<p class="dim">No props listed.</p>'}<form class="addf" id="pf"><input type="text" id="ap" placeholder="Add a prop" aria-label="Add a prop" maxlength="200"><button>Add</button></form></div>`);
+  put('lines0',`<div class="lh"><h3>Lines</h3><div class="row"><button id="lr" data-act="read">Prompter</button></div></div><div class="sheet">${html(s.body)}</div>`);
+}
+const small=matchMedia('(max-width:900px)');small.onchange=()=>all();
+const setShot=(n,ch)=>{const s=items.get(scn);touch(scn,{shots:s.shots.map((x,i)=>i===n?{...x,...ch(x)}:x)},150)};
+const ACT={
+  plan(){planUI();$('pl').showModal()},
+  shot(n){shot=shot===n||shot===null&&$('s-'+n)?.getAttribute('aria-expanded')==='true'?-1:n},
+  good(n){setShot(n,x=>({k:[...(x.k||[]),{g:true,at:Date.now()}],d:true}));const t=items.get(scn).shots[n].k.length;shot=null;toast(`Take ${t} saved as good`,()=>{setShot(n,x=>{const k=x.k.slice(0,-1);return{k,d:k.some(z=>z.g)}});shot=n;all()})},
+  bad(n){setShot(n,x=>({k:[...(x.k||[]),{g:false,at:Date.now()}]}));shot=n},
+  flip(n,b){const j=+b.dataset.j;setShot(n,x=>{const k=x.k.map((z,i)=>i===j?{...z,g:!z.g}:z);return{k,d:k.some(z=>z.g)}});shot=n},
+  untake(n){setShot(n,x=>{const k=x.k.slice(0,-1);return{k,d:k.some(z=>z.g)}});shot=n},
+  tick(n){const d=!items.get(scn).shots[n].d;setShot(n,()=>({d}));shot=d?null:n},
+  rm(n){const id=scn,o=items.get(id).shots;touch(id,{shots:o.filter((_,i)=>i!==n)},0);shot=null;toast('Shot removed',()=>{touch(id,{shots:o},0);all()})},
+  rmp(n){const id=scn,o=items.get(id).props;touch(id,{props:o.filter((_,i)=>i!==n)},0);toast('Prop removed',()=>{touch(id,{props:o},0);all()})},
+  make(){touch(scn,{shots:parse(items.get(scn).body).filter(x=>x.k==='dir'&&!/^\(RULE \d/i.test(x.t)).map(x=>({t:x.t.slice(1,-1).trim(),d:false}))},0)},
+  read(){openRd(items.get(scn))},
+  send(){send('d',[scn])},
+  sendall(){send('d',waiting().map(x=>x.id))},
+  fin(){const id=scn,s=items.get(id),f=s.status==='Filmed';touch(id,{status:f?'Draft':'Filmed'},0);shot=null;if(!f){draw();$('snd')?.scrollIntoView({block:'center'})}}
+};
+$('hero').onclick=$('v-film').onclick=e=>{
+  const c=e.target.closest('[data-sc]'),b=e.target.closest('[data-act]');
+  if(c){scn=c.dataset.sc;shot=null;all();scrollTo(0,0);return}
+  if(b){document.activeElement?.blur?.();ACT[b.dataset.act](+b.dataset.n,b);draw();const c=document.querySelector('.cur .big'),y=c?.getBoundingClientRect();if(/^(good|bad|shot)$/.test(b.dataset.act)&&y&&(y.bottom>innerHeight-90||y.top<90))c.closest('.sh').scrollIntoView({block:'center'})}
+};
+$('fseg').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(b){part=b.dataset.k;draw()}};
+$('v-film').addEventListener('input',e=>{const t=e.target,n=+t.dataset.n;if(t.dataset.f)touch(scn,{shots:items.get(scn).shots.map((x,i)=>i===n?{...x,[t.dataset.f]:t.value}:x)});else if(t.dataset.notes)touch(scn,{notes:t.value})});
+$('v-film').addEventListener('change',e=>{const t=e.target;if(t.dataset.pr){touch(scn,{props:items.get(scn).props.map((x,i)=>i==t.dataset.pr?{...x,d:t.checked}:x)},150);draw()}});
+$('v-film').addEventListener('submit',e=>{e.preventDefault();const q=e.target.querySelector('input'),t=q.value.trim(),k=e.target.id==='af'?'shots':'props',f=q.id;if(!t)return;touch(scn,{[k]:[...(items.get(scn)[k]||[]),{t,d:false}]},0);q.value='';q.blur();draw();$(f)?.focus({preventScroll:true})});
+document.addEventListener('focusout',()=>setTimeout(()=>all(),120));
+
+/* ---- plan the day ---- */
+function planUI(){
+  const ds=days(),p=plan(),planned=new Set(ds.flatMap(x=>x.order||[])),not=x=>!(items.get(day)?.order||[]).includes(x.id);
+  const opt=l=>l.filter(not).map(s=>`<option value="${esc(s.id)}">${esc(s.title)}${s.status==='Filmed'?' (filmed)':planned.has(s.id)?' (on another day)':''}</option>`).join('');
+  const lf=inTab('script').filter(s=>s.status!=='Filmed'&&!planned.has(s.id));
+  put('plan',`<div class="fx" style="grid-template-columns:1fr 1fr;margin:0 0 18px"><label for="dsel">Day<select id="dsel"${ds.length?'':' disabled'}>${ds.map(x=>`<option value="${esc(x.id)}"${x.id===day?' selected':''}>${esc(nice(x.id.slice(4)))}</option>`).join('')||'<option>None yet</option>'}</select></label><label for="dnew">Add a day<input id="dnew" type="date"></label></div>
+${day?`<h3>Filming order</h3><ol>${p.map((s,n)=>`<li><span><b>${esc(info(s).label)}</b> ${esc(info(s).name)}<br><span class="small dim">${esc(spot(s)||'Location not set')}</span></span><button id="u${n}" data-mv="-1" data-id="${esc(s.id)}"${n?'':' disabled'} aria-label="Move ${esc(info(s).label)} earlier">↑</button><button id="d${n}" data-mv="1" data-id="${esc(s.id)}"${n<p.length-1?'':' disabled'} aria-label="Move ${esc(info(s).label)} later">↓</button><button class="txt" data-mv="0" data-id="${esc(s.id)}">Take off</button></li>`).join('')||'<li>No scenes yet.</li>'}</ol>
+<label class="lab" for="addsc" style="margin:16px 0">Add a scene<select id="addsc"><option value="">Choose a scene</option>${opt(inTab('script'))}</select></label>`:''}
+${lf.length?`<p class="need" style="margin:0"><b>Not on any day yet:</b> ${lf.map(s=>esc(info(s).label)).join(', ')}</p>`:''}`);
+}
+$('plan').onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;const m=+b.dataset.mv,id=b.dataset.id,ids=plan().map(s=>s.id),i=ids.indexOf(id);if(m)[ids[i],ids[i+m]]=[ids[i+m],ids[i]];else ids.splice(i,1);touch(day,{order:ids},0);planUI();film()};
+$('plan').onchange=e=>{const t=e.target;
+  if(t.id==='dsel'){day=t.value;scn=null}
+  if(t.id==='addsc'&&t.value)touch(day,{order:[...(items.get(day).order||[]),t.value]},0);
+  if(t.id==='dnew'){if(!/^2\d{3}-\d\d-\d\d$/.test(t.value))return;const id='day-'+t.value;if(!items.has(id))create(id,{title:nice(t.value),order:[]});day=id;scn=null;last.plan=''}
+  planUI();film()};
+$('plx').onclick=()=>$('pl').close();
+
+/* ---- edit ---- */
+const logText=s=>{const i=info(s);return[`${i.label}: ${i.name} (${stage(s)[1]})`,...(s.shots||[]).map((x,n)=>{const g=(x.k||[]).filter(z=>z.g);return`  ${n+1}. ${sv(x).t}\n     ${useT(x)||(sv(x).opt?'Optional, not filmed':'NOT FILMED')}${g.length?' at '+g.map(z=>clk(z.at)).join(', '):''}${x.c?', clip '+x.c:''}${x.n?'\n     Note: '+x.n:''}`}),...(s.notes?['  Scene notes: '+s.notes]:[])].join('\n')};
+function edit(){
+  const a=inTab('script'),got=a.some(s=>s.dAt),st=k=>a.filter(s=>stage(s)[0]===k).length,r=st('ready'),c=st('cut');
+  put('hero',`<div><h2>${r?`${r} ${r>1?'scenes':'scene'} ready to cut`:c&&c===a.length?'Every scene is cut':'Nothing is ready to cut yet'}</h2><p>${c} of ${a.length} cut, ${st('cutting')} being cut, ${st('none')+st('some')} still to film</p>${got?'':'<p>Open the links the director texts you. Their takes show up here.</p>'}</div><div class="hb"><button id="cl" data-log="all">Copy the take log</button></div><div class="pb" role="img" aria-label="${c} of ${a.length} scenes cut"><i style="width:${a.length?c/a.length*100:0}%"></i></div>`);
+  seg('eseg',[['all','All scenes'],['ready','To cut'],['miss','To film']],filt);
+  const l=a.filter(s=>{const k=stage(s)[0];return filt==='all'||(filt==='ready'?k==='ready'||k==='cutting':k==='none'||k==='some')});
+  put('elist',l.map(s=>{const i=info(s),[k,t]=stage(s),I=esc(s.id),sh=s.shots||[],m=left(s).length,f=s.status==='Filmed';
+    return`<details class="sc" data-id="${I}"${openE.has(s.id)?' open':''}><summary id="e-${I}"><span class="n">${esc(i.n||'·')}</span><span><b>${esc(i.name)}</b><span class="small dim">${!sh.length?'No shot list yet':f&&m?`${m} ${m>1?'shots':'shot'} missing`:`${need(s).length-m} of ${need(s).length} shots`}. About ${mmss(secs(s.body))} of lines${s.ask?'. Asked the director':''}</span></span><span class="st ${k}">${t}</span></summary><div class="in">
+<div class="row" style="margin-bottom:14px">${k==='cut'?`<button data-cut="cutting" data-id="${I}" id="c1-${I}">Reopen the cut</button>`:k==='cutting'?`<button class="ok" data-cut="done" data-id="${I}" id="c1-${I}">Mark cut done</button><button data-cut="" data-id="${I}" class="txt" id="c0-${I}">Stop cutting</button>`:`<button${f?' class="go"':''} data-cut="cutting" data-id="${I}" id="c1-${I}">Start cutting</button>`}<button data-open="${I}" id="o-${I}">Read the script</button><button class="txt" data-log="${I}" id="l-${I}">Copy takes</button></div>
+${s.notes?`<p class="need"><b>Notes on the scene:</b> ${esc(s.notes)}</p>`:''}
+${sh.map((x,n)=>{const q=sv(x),g=(x.k||[]).filter(z=>z.g),b=(x.k||[]).length-g.length;return`<div class="lg"><p>${n+1}. ${esc(q.t)}</p><p>${x.d?`<span class="u">${esc(useT(x))}</span>`:q.opt?'<span class="o">Optional, not filmed</span>':'<span class="m">Not filmed</span>'}${g.length?`<br><span class="small">${g.map(z=>esc(clk(z.at))).join(', ')}</span>`:''}${x.c?`<br><span class="small">Clip ${esc(x.c)}</span>`:''}${b?`<br><span class="small dim">${b} other ${b>1?'takes':'take'}</span>`:''}</p>${x.n?`<q>${esc(x.n)}</q>`:''}</div>`}).join('')||'<p class="dim">No shot list for this scene yet.</p>'}
+<label class="lab" for="a-${I}" style="margin-top:16px">Ask the director for something<textarea id="a-${I}" rows="2" data-ask="${I}" maxlength="400" placeholder="Like: one more close shot of the flowers">${esc(s.ask)}</textarea></label><button id="r-${I}" data-reply="${I}" style="margin-top:8px">Send to the director</button></div></details>`}).join('')||'<p class="dim" style="padding:24px 0">No scenes here right now.</p>');
+}
+$('eseg').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.k;draw()}};
+$('hero').addEventListener('click',e=>{if(e.target.closest('[data-log]'))copy(inTab('script').map(logText).join('\n\n'))});
+$('elist').addEventListener('toggle',e=>{const id=e.target.dataset?.id;if(id){e.target.open?openE.add(id):openE.delete(id)}},true);
+$('elist').onclick=e=>{const c=e.target.closest('[data-cut]'),o=e.target.closest('[data-open]'),l=e.target.closest('[data-log]'),y=e.target.closest('[data-reply]');
+  if(y)return items.get(y.dataset.reply).ask?send('e',[y.dataset.reply]):toast('Write what you need first');
+  if(c){touch(c.dataset.id,{cut:c.dataset.cut},0);draw()}else if(o)openS(o.dataset.open);else if(l)copy(logText(items.get(l.dataset.log)))};
+$('elist').oninput=e=>{const id=e.target.dataset.ask;if(id)touch(id,{ask:e.target.value})};
+
+/* ---- script ---- */
+function openS(id){tab='script';sub='scenes';cur=id;$('q').value='';hash();draw();scrollTo(0,0)}
+function script(){
+  const R=sub==='rules',s=items.get(cur),a=inTab('script');
+  put('hero',`<div><h2>${R?'What the video has to teach':'The whole script'}</h2><p>${R?'Each rule, and the scene that shows it':`${a.length} scenes, about ${mmss(a.reduce((n,x)=>n+secs(x.body),0))} of spoken lines`}</p></div>`);
+  seg('sseg',[['scenes','Scenes'],['rules','Rules']],sub);
+  $('two').className=R?'two solo':'two';document.querySelector('aside').hidden=R||small.matches&&!!s;
+  $('v-rules').hidden=!R;$('v-whole').hidden=R||!!s;$('ed').hidden=R||!s;
+  if(R)return rules();
+  const q=$('q').value.toLowerCase(),l=a.filter(x=>(x.title+' '+x.body).toLowerCase().includes(q));
+  put('list',l.map(x=>`<button id="li-${esc(x.id)}" data-id="${esc(x.id)}" aria-current="${x.id===cur}"><b>${esc(info(x).n?info(x).n+'. '+info(x).name:info(x).name)}</b><span>${mmss(secs(x.body))}${x.status==='Filmed'?', Filmed':''}</span></button>`).join('')||'<p class="dim">Nothing matches.</p>');
+  if(!s){$('wstat').textContent='Every scene in story order.';return put('wsheet',a.map(x=>`<article class="scene"><div class="lh"><h3>${esc(x.title)}</h3><button data-open="${esc(x.id)}">Open</button></div><div class="sheet">${html(x.body)}</div></article>`).join(''))}
+  $('title').textContent=s.title;$('sinfo').textContent=[spot(s),s.cast].filter(Boolean).join('. ');$('verdict').textContent=`About ${mmss(secs(s.body))} of lines`;put('sheet',html(s.body));
+}
+function rules(){
+  const b=items.get(RID)?.body||'',cast=[],rs=[];let on=null;
+  for(const l of b.split(/\r?\n/)){if(!l.trim())continue;const m=l.match(/^(\d+)\.\s+(.*)/),n=l.match(/^(\s*)-\s+(.*)/);if(m)rs.push(on={n:m[1],t:m[2],x:[]});else if(n)on?on.x.push([n[1].length>0,n[2]]):cast.push(n[2])}
+  const sc=inTab('script');
+  put('rview',(cast.length?`<ul class="cast">${cast.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'')+rs.map(q=>{const re=new RegExp('\\bRule '+q.n+'\\b','i'),k=sc.filter(x=>re.test(x.title||'')),z=k.length?[]:sc.filter(x=>(x.shots||[]).some(y=>re.test(y.t)));
+    return`<div class="rule"><b>${esc(q.n)}</b><div><h3>${esc(q.t)}</h3><ul>${q.x.map(([d,t])=>`<li${d?' class="sub"':''}>${esc(t)}</li>`).join('')}</ul></div><div class="links">${k.length?'':z.length?'<p>No scene of its own. Only a shot in:</p>':'<p>No scene yet</p>'}${[...k,...z].map(x=>`<button data-open="${esc(x.id)}">${esc(info(x).label)}: ${esc(info(x).name)}<br><span class="small dim">${stage(x)[1]}</span></button>`).join('')}</div></div>`}).join(''));
+}
+$('sseg').onclick=e=>{const b=e.target.closest('button');if(b){sub=b.dataset.k;cur=null;$('q').value='';draw()}};
+$('q').oninput=()=>script();
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)openS(b.dataset.id)};
+for(const v of['rview','wsheet'])$(v).onclick=e=>{const b=e.target.closest('[data-open]');if(b)openS(b.dataset.open)};
+$('bk').onclick=()=>{cur=null;draw();scrollTo(0,0)};
+const join=()=>inTab('script').map(s=>'# '+s.title+'\n\n'+s.body).join('\n\n');
+const copy=async(t,m='Copied')=>{try{await navigator.clipboard.writeText(t);toast(m);return true}catch{toast('Copy was blocked on this phone.');return false}};
+$('wcopy').onclick=()=>copy(join());$('copy').onclick=()=>copy(items.get(cur).body);
+$('wread').onclick=()=>openRd({body:join(),target:inTab('script').reduce((n,s)=>n+(+s.target||30),0)});
+$('read').onclick=()=>openRd(items.get(cur));
+
+/* ---- moving around ---- */
+const hash=()=>{prefs.tab5=tab;keep();if(location.hash.slice(1)!==tab)location.hash=tab};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;cur=null;shot=null;hash();draw();scrollTo(0,0)};
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t.startsWith('s='))return receive();if(TABS.includes(t)&&t!==tab){tab=t;draw()}});
+function draw(){
+  for(const b of $('tabs').children)b.toggleAttribute('aria-current',b.dataset.t===tab);
+  if(!loaded)return;if(cur&&!items.has(cur))cur=null;
+  for(const t of TABS)$('v-'+t).hidden=t!==tab;
+  ({film,edit,script})[tab]();if($('pl').open)planUI();
+}
+function all(){if(down||typing(document.body)&&!$('rd').open){again=1;return}again=0;if(!$('rd').open)draw()}
+let tt;function toast(t,undo){
+  $('toast').textContent=t;$('toast').hidden=false;
+  if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{$('toast').hidden=true;undo();draw()};$('toast').append(b)}
+  clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?8000:2500);
+}
+
+/* ---- saving: on this phone only. OWN holds just what was changed here or came in by link ---- */
+const BASE={"day-2026-12-26":{"title":"Saturday, December 26","order":["scene-6","scene-3","scene-4b","scene-4a"]},"rules-outline":{"title":"Rules video outline","body":"ROLES\n- Male Lead (Peter Park): Issac\n- Female Lead (MJ): COCO\n- Male lead friend (Ned): Evan\n- Background characters\n- Staffs\n\nRULES\n1. No Running\n- Loses clothes after losing suit or smth (wears girls clothes and then starts running)\n  - POV of someone else seeing him with girl's clothes\n2. Keep space clean/no leaving trash\n- Throws away the flowers he was going to give to MJ\n  - Somebody picks it up later and throws away\n3. No purpling\n- MJ getting close to the guy she's talking to\n  - Gets stopped by staff\n4. Keep Nametag\n- Confuses a person as MJ and saves her while calling her name. MJ overhears and wonders \"How do you know my name\". He responds with oh bc of your name tag\n  - Shows MJ twiddling with her nametag after peter leaves.\n5. Be on time/dont be late\n- Transitioning shot\n- Chaos of waiting infront of the plenary room\n6. Respect quiet hours\n- Tries to talk NED saying that he's spider man and he's interrupted by staff to go back to own rooms and respect quiet hours\n  - Showing ned and spiderman walking into room.\n7. Follow staff rules\n- Staff tenderly taking care of peter"},"scene-1":{"title":"Scene 1: The Letter","body":"(BLACK SCREEN. Silence. SFX: Deep breathing.)\n\nPETER: (V.O.) Hi. My name is Peter Park.\n\n(Pause. Showcases Peter standing alone somewhere and it match cuts to the city or somewhere downtown.)\n\nPETER: (V.O.) Although you don't remember me, there's something I need to tell you.\n\n(Faint, emotional piano music begins.)\n\nPETER: (V.O.) It's gonna sound crazy. But it's the truth.\n\n(Quick flashes of Peter and MJ's past together.)\n\nPETER: (V.O.) We used to know each other.\nWe were together.\nBut something happened. Something bad.\nAnd the only way to stop it was to make everyone forget who I was.\n\n(Pause.)\n\nPETER: (V.O.) Including you.\n\n(Cut to Peter standing outside the Higher Calling hotel, holding his luggage, wearing headphones.)\n\nPETER: (V.O.) Because I'm not just Peter Park.\n\n(The camera slowly pushes in.)\n\nPETER: (V.O.) I'm Spider-Man.\n\n(Peter looks toward the hotel entrance.)\n\nPETER: (V.O.) And sometimes... Spider-Man has to do the hard thing.\nEven if it breaks Peter Park's heart.\n\nCUT TO BLACK.\n\n(TITLE CARD: SPIDER-MAN — A BRAND NEW CALLING)","target":60,"shots":[],"props":[]},"scene-1b":{"title":"Scene 1b: Newsroom","body":"INT. NEWSROOM - DAY\n\n(The title card cuts to static, then a live broadcast. J. JONAH JAMESON is at the news desk, already yelling.)\n\nJAMESON: Breaking news! Spider-Man is STILL a bum! And get this! Nobody knows who he is! Not ONE person in this city!\n\n(He slaps the desk.)\n\nJAMESON: No name! No friends! Eight million people, and nobody can pick him out of a LINEUP!\n\n(A hand passes him a note. He reads it.)\n\nJAMESON: Spotted near a HOTEL? With LUGGAGE?!\n\n(He leans into the camera.)\n\nJAMESON: He could be ANYONE! He could be standing right BEHIND you!\n\n(Pull back: he's on a TV in the hotel lobby. Peter walks past it with his luggage, headphones on, and doesn't look up.)\n\nCUT TO: HOTEL LOBBY","target":26,"loc":"Newsroom, then hotel lobby TV","cast":"Min (J. Jonah Jameson), Issac (Peter, walks past)","shots":[{"t":"Newsroom: full take, straight to camera","d":false},{"t":"Newsroom: second take, closer","d":false},{"t":"Hand passes the note in from off camera","d":false},{"t":"Hotel lobby: broadcast on a TV or laptop, Peter walks past","d":false}],"props":[{"t":"Desk and papers","d":false},{"t":"Note to be handed in","d":false},{"t":"TV or laptop for the lobby shot","d":false},{"t":"Peter's luggage and headphones","d":false}]},"scene-2":{"title":"Scene 2: The Girl Who Forgot (Rule 4)","body":"(RULE 4: ALWAYS WEAR YOUR NAMETAG)\n\nINT. HOTEL LOBBY — CONTINUOUS\n\n(MJ LOOKALIKE is walking through the lobby, carrying her belongings. Peter begins walking toward her.)\n\nPETER: (under his breath) MJ...\n\n(Suddenly, an unattended luggage cart starts rolling toward MJ.)\n\nPETER: MJ! WATCH OUT!\n\n(Peter rushes forward and stops the cart before it hits her. His shirt catches on the cart and tears slightly.)\n\nMJ LOOKALIKE: Oh my gosh! Thank you. But i'm not MJ....\n\nPETER: Yeah, yeah. Of course. Hope your ok\n\n(MJ lookalike walks away and actual MJ comes up looking confused.)\n\nMJ: Hey! That was a crazy save earlier, couldn't help but hear that you said my name. How you know it?\n\nMJ: How do you know my name?\n\n(Peter freezes. He realizes she genuinely doesn't remember him.)\n\nPETER: Oh... uh...\n\n(He notices her nametag.)\n\nPETER: Your nametag.\n\n(MJ looks down.)\n\nMJ: Oh! Right. Haha.\n\n(Peter forces a smile.)\n\nMJ: Well, hope to you again!\n\n(She walks away. Peter stands there, struggling to process what happened.)\n\nCUT TO MJ.\n\n(She glances down at her nametag, twiddles with it for a moment, then continues walking.)","target":60,"shots":[],"props":[]},"scene-3":{"title":"Scene 3: Moving On (Rule 3)","body":"(RULE 3: NO PURPLING)\n\nINT. HOTEL HALLWAY — LATER\n\n(Peter holding a small bouquet of flowers.)\n\nPETER: (whispering to himself) Hi MJ, i'm Peter...\n\n(He spots MJ talking and laughing with another guy. Peter stops walking. The camera slowly pushes toward MJ and the guy. They seem comfortable with each other. Peter looks at the flowers.)\n\nPETER: (quietly) Guess things really have changed.","target":30,"loc":"Hotel hallway","cast":"Issac (Peter), COCO (MJ), Other guy","shots":[{"t":"Peter with flowers, practicing \"Hi MJ, i'm Peter...\"","d":false},{"t":"Peter's view: MJ laughing with the other guy","d":false},{"t":"Peter stops walking","d":false},{"t":"Slow push in on MJ and the guy","d":false},{"t":"Close on the flowers, then Peter's face and line","d":false},{"t":"Optional: staff steps in between MJ and the guy (in the rules outline, not the script)","d":false},{"t":"Optional: Peter throws the flowers away, someone picks them up (covers Rule 2)","d":false}],"props":[{"t":"Small bouquet of flowers","d":false}]},"scene-4a":{"title":"Scene 4a: The Friendly Neighborhood Disaster (Rule 1)","body":"(RULE 1: NO RUNNING)\n\nINT. HOTEL ROOM / HALLWAY — EVENING\n\n(Goes to the laundry room to wash his suit while scrolling on Instagram, his friends' Instagram. He then gets an alert that there's crime around the area, quickly fights and then comes back with stains and fighting on it. Peter returns to change after his fit was damaged earlier.)\n\n(Goes to the laundry room. He opens the washer. His Spider-Man suit is missing.)\n\nPETER: No. No, no, no. Where's my suit?\n\n(He searches frantically. Peter rushes toward the conference lost and find.)\n\nPETER: Hey, have you seen a red and blue suit? Kind of... stretchy?\n\nVOLUNTEER: Oh, I think some of the costumes got moved downstairs.\n\nPETER: Fudge...\n\n(Goes back to the laundry room and just chooses a random fit. Peter stares at it.)\n\nCUT TO:\n\n(Peter steps out wearing the outfit. He spots someone wheeling a luggage cart carrying his missing bag.)\n\nPETER: HEY! THAT'S MINE!\n\n(He starts sprinting after the cart.)\n\nSTAFF: HEY! NO RUNNING!\n\n(Peter stops abruptly.)\n\nPETER: Sorry!\n\n(He looks down at his outfit. Several students stare at him.)\n\nPETER: ...Long story.\n\n(He awkwardly walks away.)","target":60,"loc":"Laundry room, lost and found, hallway","cast":"Issac (Peter), Volunteer, Staff member, Cart pusher, Students (background)","shots":[{"t":"Peter puts the suit in the washer, scrolling his phone","d":false},{"t":"Crime alert, quick fight, back with stains","d":false},{"t":"From inside or beside the washer: suit is gone","d":false},{"t":"Lost and found: Peter and the volunteer","d":false},{"t":"Peter picks a random outfit and stares at it","d":false},{"t":"Reveal: Peter steps out in the outfit","d":false},{"t":"Peter spots his bag on the cart: \"THAT'S MINE!\"","d":false},{"t":"Peter runs after the cart","d":false},{"t":"Staff: \"NO RUNNING!\" Peter stops short","d":false},{"t":"Students stare, \"...Long story.\"","d":false}],"props":[{"t":"Spider-Man suit","d":false},{"t":"Random outfit","d":false},{"t":"Luggage cart","d":false},{"t":"Peter's bag","d":false},{"t":"Phone with alert on screen","d":false}]},"scene-4b":{"title":"Scene 4b: Watching them (marked \"next scene\")","body":"(Peter exits the auditorium. People are laughing and reuniting with friends. He notices MJ across the hallway. She's sitting with Ned and a few other students. Peter instinctively smiles. He begins walking toward them. He stops when he sees them laughing.)\n\nNED: Bro, this is actually gonna be the best Higher Calling ever.\n\nMJ: I know! I'm so glad we came.\n\n(Peter watches from a distance. He notices how happy they are. He looks down at an old photo on his phone showing the three of them together. He looks up. For a moment, he imagines himself sitting with them. The sound of laughter fades, replaced by the memory of their voices.)\n\nMJ: (MEMORY) You're Peter Parker.\n\nNED: (MEMORY) You're my best friend.\n\nCUT BACK TO REALITY.\n\n(MJ and Ned stand up to leave with their new friends. Peter instinctively takes a step toward them, but then stops.)\n\nPETER: (under his breath) ...Never mind.\n\n(He turns and walks in the opposite direction.)","target":60,"loc":"Outside the auditorium, hallway with seating","cast":"Issac (Peter), COCO (MJ), Evan (Ned), Students (background)","shots":[{"t":"Before filming: take the photo of Peter, MJ and Ned together","d":false},{"t":"Wide: Peter exits the auditorium into the crowd","d":false},{"t":"Peter's view: MJ and Ned sitting with friends","d":false},{"t":"Peter smiles, walks over, stops","d":false},{"t":"MJ and Ned's lines with the group","d":false},{"t":"Insert: old photo on Peter's phone","d":false},{"t":"Imagined: Peter sitting and laughing with them","d":false},{"t":"MJ and Ned memory lines (record clean audio)","d":false},{"t":"MJ and Ned leave, Peter steps forward and stops","d":false},{"t":"Close on Peter: \"...Never mind.\" He walks the other way","d":false}],"props":[{"t":"Peter's phone with the photo of all three","d":false}]},"scene-5":{"title":"Scene 5: Everyone But Me (Rule 5)","body":"(RULE 5: BE ON TIME TO PLENARY)\n\nINT. HOTEL CONFERENCE CENTER — EVENING\n\n(The camera pans through a crowded hallway. Attendees are lining up for plenary. Friends are laughing together, taking pictures, and finding their seats.)\n\nSTAFF: Plenary is starting! Everyone, please head inside!\n\n(The auditorium doors begin to close.)\n\n(MATCH CUT TO: Peter sits alone on a bench in a completely different part of the hotel. He has his recovered bag beside him. He checks his phone.)\n\n(INSERT: 7:05 PM — PLENARY STARTED AT 7:00 PM)\n\n(Peter looks toward the distant conference entrance. He doesn't move. His phone displays an old photo of Ned and MJ. He slowly locks the screen.)\n\nPETER: What's even the point...?\n\n(He sits in silence as distant worship music echoes through the hotel.)","target":45,"shots":[],"props":[]},"scene-6":{"title":"Scene 6: One Last Try (Rule 6)","body":"(RULE 6: RESPECT QUIET HOURS)\n\nINT. HOTEL HALLWAY — LATE NIGHT\n\n(Peter stands outside Ned's hotel room. He hesitates. Then knocks. Ned opens the door.)\n\nNED: Oh, hey. Can I help you?\n\nPETER: Ned... it's me.\n\nNED: ...Sorry?\n\nPETER: Peter Parker.\n\n(An awkward pause.)\n\nNED: Oh, hey, Peter.\n\n(Peter tries to smile.)\n\nPETER: Look, I know this sounds crazy, but we used to be best friends.\n\nNED: Uh...\n\nPETER: And I'm... i'm....\n\n(Ned stares at him.)\n\nNED: ...What?\n\n(Peter takes a step toward the room.)\n\nSTAFF: (O.S.) Hey, guys!\n\n(Both turn around.)\n\nSTAFF: Sorry to interrupt, but it's quiet hours. Please return to your own rooms and keep the hallways quiet.\n\nNED: Oh, my bad!\n\nPETER: ...Yeah, sorry.\n\n(Peter backs away.)\n\nNED: Hey, man. Maybe we can talk tomorrow?\n\nPETER: (quietly) Yeah. Maybe.\n\n(Ned closes his door. Peter stands alone. He slowly walks toward his room.)","target":60,"loc":"Hotel hallway, outside Ned's room","cast":"Issac (Peter), Evan (Ned), Staff member","shots":[{"t":"Wide: Peter alone outside the door, hesitates, knocks","d":false},{"t":"Over Peter's shoulder: Ned opens the door","d":false},{"t":"Over Ned's shoulder: Peter tries to explain","d":false},{"t":"Close on Ned: \"...What?\"","d":false},{"t":"Staff interrupts, both turn around","d":false},{"t":"Close on Peter: \"Yeah. Maybe.\"","d":false},{"t":"Door closes, Peter walks away alone","d":false},{"t":"10 seconds of empty hallway sound","d":false}],"props":[{"t":"Room key for Ned's door","d":false},{"t":"Staff nametag or lanyard","d":false}]},"scene-7":{"title":"Scene 7: The One Who Sees Him (Rule 7)","body":"(RULE 7: FOLLOW STAFF RULES)\n\nINT. HOTEL LOBBY — NEXT MORNING\n\n(Peter sits alone in a quiet corner of the lobby. A staff member notices him and approaches.)\n\nSTAFF: Hey, are you doing alright?\n\nPETER: Yeah. I'm fine.\n\n(The staff member notices his expression.)\n\nSTAFF: You sure?\n\n(Peter hesitates.)\n\nPETER: Have you ever felt like... everyone just forgot about you?\n\n(The staff member sits beside him.)\n\nSTAFF: What do you mean?\n\nPETER: I used to have people who knew me. People I cared about.\n\n(He looks toward the crowd.)\n\nPETER: And now... it's like none of it ever happened.\n\n(Pause.)\n\nSTAFF: That sounds really lonely.\n\n(Peter nods.)\n\nPETER: I just don't know who I'm supposed to be anymore.\n\nSTAFF: Can I ask you something?\n\nPETER: Yeah.\n\nSTAFF: If nobody remembered what you did for them... would that mean the love you showed them didn't matter?\n\n(Peter looks at the staff member. He has no answer.)\n\nSTAFF: Sometimes we put so much of our identity in what people think of us that we forget who we belong to.\n\n(Pause.)\n\nSTAFF: Plenary's about to start. Why don't you come inside? You don't have to figure everything out before you come.\n\n(The staff member stands and offers a hand.)\n\nSTAFF: Come on. I'll help you find a seat. Just follow me.\n\n(Peter hesitates, then takes the staff member's hand.)\n\nPETER: ...Okay.\n\n(They walk toward plenary together.)","target":90,"shots":[],"props":[]},"scene-8":{"title":"Scene 8: Never Forgotten","body":"INT. PLENARY HALL — MORNING\n\n(Peter sits alone toward the back. Worship begins. The camera slowly moves toward him. Everyone around him is singing. Peter lowers his head.)\n\nPETER: (PRAYER / V.O.) God...\nI don't really know what I'm doing here.\nI thought coming back would make things feel normal again.\nBut everyone I knew... everyone I cared about...\nThey don't even remember me.\n\n(Flashbacks of MJ, Ned.)\n\nPETER: (V.O.) I tried to be there for them.\nI tried to be someone they could count on.\nBut now I don't even know who I am anymore.\n\n(Long pause.)\n\nPETER: (V.O.) God... do You even remember me?\n\n(Silence. The worship music slowly fades. Peter remains still. Peter slowly raises his head.)\n\n(ON the screen: \"And behold, I am with you always, to the end of the age.\" — Matthew 28:20, ESV)\n\n(Peter looks toward the front. His eyes begin to fill with tears. He takes a breath. For the first time since arriving, he looks peaceful. The worship music returns.)\n\nCUT TO BLACK.","target":90,"shots":[],"props":[]},"scene-9":{"title":"Scene 9: A Brand New Calling","body":"INT. HOTEL ROOM — AFTERNOON\n\n(Peter sits at his desk. His Spider-Man suit lies folded on the bed. He opens his notebook. For a moment, he looks at the old photograph of his friends. Then he begins writing.)\n\nPETER: Hi my name is Peter Park..\n\n(Finishes the note, gives it with a love gram and cut.)","target":30,"shots":[],"props":[]}},SK='script-desk-saves';
+let OWN={};try{OWN=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch{}
+const DF=['shots','notes','status'],EF=['ask','cut'];
+const unsent=s=>!!s.mine&&(s.dAt||0)>(s.sent||0),waiting=()=>inTab('script').filter(unsent);
+let warned=false;
+function store(id,c){OWN[id]={...OWN[id],...c};try{localStorage.setItem(SK,JSON.stringify(OWN));say('Saved on this phone')}catch{say('Not saved');if(!warned){warned=true;toast('This browser is not saving. Open the link in Safari or Chrome.')}}}
+function touch(id,ch){const s=items.get(id);if(!s)return;const c={...ch},t=Date.now();if(DF.some(f=>f in ch)){c.dAt=t;c.mine=true}if(EF.some(f=>f in ch))c.eAt=t;items.set(id,{...s,...c});store(id,c)}
+function create(id,d){items.set(id,{id,...d});store(id,d)}
+const key=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt())>>>0;return h.toString(36)};
+function load(){
+  for(const id of new Set([...Object.keys(BASE),...Object.keys(OWN)])){
+    if(!BASE[id]&&!id.startsWith('day-'))continue;
+    const b=BASE[id]||{},o=OWN[id]||{},s={title:'',body:'',status:'Draft',target:30,...b,...o,id};
+    if(o.shots&&b.shots){const old=new Set(o.known||[]);s.shots=[...o.shots,...b.shots.filter(x=>old.size&&!old.has(key(x.t))&&!o.shots.some(y=>y.t===x.t))]}
+    if(b.shots)s.known=b.shots.map(x=>key(x.t));
+    items.set(id,s);
+  }
+}
+const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());
+const pipe=async(u,T,k)=>{const rd=new Blob([u]).stream().pipeThrough(new T(k)).getReader(),out=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>1e6)throw 0;out.push(value)}const r=new Uint8Array(n);let i=0;for(const c of out){r.set(c,i);i+=c.length}return r};
+async function pack(o){const u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await pipe(u,CompressionStream,'deflate-raw'))}catch{return'j'+b64(u)}}
+async function unpack(t){if(t.length>2e5)throw 0;let u=un64(t.slice(1));if(t[0]==='z')u=await pipe(u,DecompressionStream,'deflate-raw');return JSON.parse(new TextDecoder().decode(u))}
+// Shots from the script travel as a short key; shots added on set travel as words.
+const outD=s=>{const b=new Map((BASE[s.id]?.shots||[]).map(x=>[x.t,key(x.t)]));return[s.id,s.dAt,s.status==='Filmed'?1:0,s.notes||'',(s.shots||[]).map(x=>[b.get(x.t)||0,b.has(x.t)?0:x.t,x.d?1:0,(x.k||[]).map(k=>[k.g?1:0,Math.round(k.at/1000)]),x.n||'',x.c||''])]};
+const str=(t,n)=>typeof t==='string'?t.slice(0,n):'',num=n=>Number.isFinite(n)?n:0;
+const inD=a=>{const b=new Map((BASE[a[0]].shots||[]).map(x=>[key(x.t),x.t]));return{dAt:num(a[1]),status:a[2]?'Filmed':'Draft',notes:str(a[3],4000),shots:(Array.isArray(a[4])?a[4]:[]).slice(0,200).map(x=>({t:b.get(x[0])||str(x[1],400)||'A shot from a newer list',d:!!x[2],k:(Array.isArray(x[3])?x[3]:[]).slice(0,99).map(k=>({g:!!k[0],at:num(k[1])*1000})),n:str(x[4],300),c:str(x[5],40)}))}};
+async function send(k,ids){
+  const L=ids.map(i=>items.get(i)).filter(Boolean);if(!L.length)return;
+  const at=L.map(s=>s.dAt),url=location.href.split('#')[0]+'#s='+await pack({v:1,k,s:L.map(s=>k==='d'?outD(s):[s.id,s.eAt||Date.now(),s.ask||'',s.cut||''])});
+  const i=info(L[0]),text=k==='e'?`The editor needs something for ${i.label}. Open to see it.`:L.length>1?`${L.length} scenes for the editor. Open to see the takes.`:`${i.label}, ${i.name}: ${need(L[0]).length-left(L[0]).length} of ${need(L[0]).length} shots. Open to see the takes.`;
+  let ok=false;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({text,url});ok=true}catch(e){if(e?.name!=='AbortError')ok=await copy(text+'\n'+url,'Link copied. Paste it in a text.')}
+  else ok=await copy(text+'\n'+url,'Link copied. Paste it in a text.');
+  if(ok&&k==='d')L.forEach((s,n)=>{const c={sent:at[n]||Date.now()};items.set(s.id,{...items.get(s.id),...c});store(s.id,c)});
+  draw();
+}
+const choose=s=>new Promise(ok=>{$('askh').textContent=`${info(s).label} has takes on this phone`;$('askp').textContent='The link has a different version of this scene. Using the new one replaces the takes and notes marked on this phone.';const d=$('ask');const end=r=>{ok(r);if(d.open)d.close()};$('askk').onclick=()=>end(false);$('askr').onclick=()=>end(true);d.onclose=()=>ok(false);d.showModal()});
+async function receive(){
+  const h=location.hash;if(!h.startsWith('#s='))return;let m;
+  try{m=await unpack(h.slice(3));if(m.v!==1||!Array.isArray(m.s))throw 0}catch{history.replaceState(null,'','#'+tab);return toast('That link is broken or cut short. Ask them to send it again.')}
+  const D=m.k==='d',got=[];let old=0;
+  for(const a of m.s.slice(0,60)){
+    if(!Array.isArray(a)||!Object.hasOwn(BASE,a[0])||!a[0].startsWith('scene'))continue;const s=items.get(a[0]);
+    if(D){const n=inD(a);if(n.dAt===s.dAt){got.push(s);continue}if(s.mine){if(!await choose(s))continue}else if((s.dAt||0)>n.dAt){old++;continue}const c={...n,mine:false,sent:0,known:s.known};items.set(s.id,{...s,...c});store(s.id,c)}
+    else{if((s.eAt||0)>num(a[1])){old++;continue}const c={eAt:num(a[1]),ask:str(a[2],400),cut:['cutting','done'].includes(a[3])?a[3]:''};items.set(s.id,{...s,...c});store(s.id,c)}
+    got.push(items.get(s.id));
+  }
+  tab=D?'edit':'film';cur=null;shot=null;filt='all';
+  if(got.length){if(D){openE.clear();got.forEach(s=>openE.add(s.id))}else{scn=guest=got[0].id;part='shots'}}
+  prefs.tab5=tab;keep();history.replaceState(null,'','#'+tab);draw();scrollTo(0,0);
+  if(D&&got.length)$('e-'+got[0].id)?.scrollIntoView({block:'start'});
+  toast(got.length?`Got ${got.length>1?got.length+' scenes':info(got[0]).label} from the ${D?'director':'editor'}`:old?'You already have a newer version of that scene.':'Kept what was on this phone.');
+}
+
+/* ---- reader ---- */
+let rd={body:''},on=false,pos=0,lt=0,el=0,cd=0,wake;
+const v=$('view'),max=()=>Math.max(1,v.scrollHeight-v.clientHeight);
+const pad=()=>{const h=v.clientHeight;$('lines').style.paddingTop=h*.3+'px';$('lines').style.paddingBottom=h*.7+'px'};
+const clock=()=>$('clock').textContent=mmss(Math.round(el))+' / '+mmss(+$('dur').value);
+function lines(){$('lines').innerHTML=html(rd.body,$('role').value);$('lines').className=$('clean').checked?'clean':''}
+function stop(){on=false;clearInterval(cd);cd=0;$('count').hidden=true;$('play').textContent=el?'Resume':'Start'}
+function reset(){stop();el=0;pos=0;v.scrollTop=0;$('play').textContent='Start';clock()}
+function tick(n){
+  if(!on)return;const d=Math.min(.1,(n-lt)/1000);lt=n;el+=d;pos+=max()/+$('dur').value*d;v.scrollTop=pos;clock();
+  if(pos>=max()){stop();$('play').textContent='Read again';el=0;return}
+  requestAnimationFrame(tick);
+}
+function run(){on=true;pos=v.scrollTop;lt=performance.now();$('play').textContent='Pause';requestAnimationFrame(tick)}
+function play(){
+  if(on||cd)return stop();if(v.scrollTop>=max()-2)reset();if(el)return run();
+  let n=3;$('count').textContent=n;$('count').hidden=false;$('play').textContent='Cancel';
+  cd=setInterval(()=>{if(--n)$('count').textContent=n;else{clearInterval(cd);cd=0;$('count').hidden=true;run()}},1000);
+}
+async function openRd(s){
+  rd=s;if(!words(s.body))return toast('Write a line first');
+  const r=[...new Set(parse(s.body).map(x=>x.who).filter(Boolean))];
+  $('role').innerHTML='<option value="">Everyone</option>'+r.map(x=>`<option>${esc(x)}</option>`).join('');
+  const t=s.target||30;$('dur').max=Math.max(180,t*2);$('dur').min=Math.min(10,t);$('dur').value=t;$('durv').textContent=mmss(t);
+  $('fs').value=prefs.fs;$('clean').checked=prefs.clean;$('flip').checked=prefs.flip;v.className=prefs.flip?'flip':'';$('lines').style.setProperty('--fs',prefs.fs+'px');
+  $('rd').showModal();lines();pad();reset();$('play').focus();
+  try{wake=await navigator.wakeLock?.request('screen')}catch{}
+}
+$('play').onclick=play;$('again').onclick=reset;
+$('dur').oninput=()=>{$('durv').textContent=mmss(+$('dur').value);clock()};
+const refit=f=>{const p=v.scrollTop/max();f();pad();v.scrollTop=pos=p*max()};
+$('fs').oninput=e=>refit(()=>{prefs.fs=+e.target.value;$('lines').style.setProperty('--fs',prefs.fs+'px');keep()});
+$('role').onchange=()=>refit(lines);
+$('clean').onchange=e=>{prefs.clean=e.target.checked;keep();refit(lines)};
+$('flip').onchange=e=>{prefs.flip=e.target.checked;keep();v.className=prefs.flip?'flip':''};
+v.addEventListener('scroll',()=>{if(Math.abs(v.scrollTop-pos)>3)pos=v.scrollTop});
+$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('stage').requestFullscreen()}catch{toast('Full screen is not available here')}};
+$('close').onclick=()=>$('rd').close();
+$('rd').onclose=()=>{stop();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wake?.release?.().catch(()=>{});draw()};
+$('rd').onkeydown=e=>{if(e.key===' '&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();play()}else if(e.key==='r'&&e.target.tagName!=='SELECT')reset()};
+const ro=new ResizeObserver(()=>{if($('rd').open)refit(()=>{})});ro.observe(v);
+
+/* ---- start ---- */
+load();loaded=true;say('');draw();receive();
+// pick up a newer version of the page when someone comes back to it
+{let at=Date.now();document.addEventListener('visibilitychange',async()=>{if(document.hidden||!location.protocol.startsWith('http')||Date.now()-at<6e4)return;at=Date.now();try{const x=await fetch(location.pathname,{method:'HEAD',cache:'no-cache'}),t=x.ok&&x.headers.get('last-modified');if(!t||Date.parse(t)<=Date.parse(document.lastModified)+2e3||document.querySelector('dialog[open]')||typing(document.body)||sessionStorage.getItem('sd-new')===t)return;sessionStorage.setItem('sd-new',t);location.reload()}catch{}})}
+}
+</script></body></html>
