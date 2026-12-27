@@ -383,7 +383,7 @@ addEventListener('resize',()=>{const g=gBox();if(g&&g.clientWidth&&(ZF||ZH))gSet
 /* ---- one event ---- */
 const hEv=b=>{const j=ME?job(ME,b):'';return{k:j?kind(j):'ink',h:`${topRow(back(dayN(b.d)[0],LONG[dayN(b.d)[0]]))}<h1>${esc(b.title)}</h1><p class="w">${vtime(b)}${isOn(b)&&!b.open?`, ${hm(abs(b.d,b.e)-T())} left`:''}${b.p?'<br>Room not known yet':''}</p>`}};
 const rEv=b=>{const g=jobsOf(b),mine=ME&&job(ME,b),w=mine?g.find(x=>x[1].includes(ME))[1].filter(p=>p!==ME).map(pn1):[],none=b.quiet?[]:PPL.filter(p=>p[0]!=='phil'&&!job(p[0],b)).map(p=>p[1]);
-return `${b.sub?`<p class="lead">${esc(b.sub)}</p>`:''}${mine?`<h2 class="s">Your job: ${esc(mine)}${w.length?`, with ${esc(list(w))}`:''}</h2>`:''}${b.id==='r2'?'<button type="button" class="tb" data-go="camera">See the camera training plan</button>':''}${/rules video/i.test(b.title)?'<a class="tb" href="script/">Open the script and shot list</a>':''}
+return `${b.sub?`<p class="lead">${esc(b.sub)}</p>`:''}${mine?`<h2 class="s">Your job: ${esc(mine)}${w.length?`, with ${esc(list(w))}`:''}</h2>`:''}${/rules video/i.test(b.title)?'<a class="tb" href="script/">Open the script and shot list</a>':''}
 ${g.length?`<ol class="ls nb">${g.map(([j,ps])=>`<li class="cr">${tile(kind(j))}<div><h3>${ps.map((p,i)=>`${i?i===ps.length-1?' and ':', ':''}<button type="button" class="nm" data-go="person-${p}">${esc(pn1(p))}</button>`).join('')}</h3><p>${esc(j)}</p></div></li>`).join('')}</ol>`:'<p class="lead">The team sheet lists no jobs for this time.</p>'}${none.length&&g.length?`<p class="foot">Nothing listed for ${esc(list(none))}.</p>`:''}`};
 
 /* ---- people ---- */
@@ -406,23 +406,12 @@ const ghead=(mark,name,note)=>`<header class="ph"><div><i aria-hidden="true">${m
 const rGear=v=>`<div class="top">${seg([['team','By person'],['team-type','By type']],v,'go')}</div>${v==='team'?TEAM.map(([n,note,it],p)=>`<section class="pg" id="per-${p}">${ghead(esc(n[0]),n,note)}${it.length?`<ul class="gg">${it.map((x,i)=>gcell(x,`g-${p}-${i}`)).join('')}</ul>`:'<p>Nothing listed yet.</p>'}</section>`).join(''):TYPES.map(t=>{const l=TEAM.flatMap(([n,,it])=>it.filter(x=>x[2]===t).map(x=>[n,x]));return l.length?`<section class="pg">${ghead(svg(l[0][1][1],''),t)}<ul class="gg">${l.map(([n,x])=>gcell(x,'',n)).join('')}</ul></section>`:''}).join('')}`;
 
 /* ---- info ---- */
-const hInf=k=>k?{k:'ink',h:`${topRow(back('info','Info'))}<h1>${INFO[k][0]}</h1><p class="w">${INFO[k][3]}</p>`}:{k:'ink',h:`${topRow()}<h1>Info</h1><p class="w">The map, training and how we work</p>`};
+const hInf=k=>k?{k:'ink',h:`${topRow(back('info','Info'))}<h1>${INFO[k][0]}</h1><p class="w">${INFO[k][3]}</p>`}:{k:'ink',h:`${topRow()}<h1>Info</h1><p class="w">The map, the script and how we work</p>`};
 const rInf=()=>`<ol class="ls"><li><a class="rw" href="script/">${tile('ses',line('<path d="M6 3h8l4 4v14H6zM9.500 11h5M9.500 15h5"/>',2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li>${Object.entries(INFO).map(([k,i])=>`<li><button type="button" class="rw" data-go="${k}">${tile('ses',line(LI[i[4]],2))}<div><h3>${i[0]}</h3><p>${i[3]}</p></div></button></li>`).join('')}</ol>`;
 
 /* ===== Info pages, team version only ===== */
 const steps=(l,c)=>`<ol class="st2${c?' fc':''}">${l.map(([h,p,x])=>`<li${x?` data-l="${x}"`:''}><b>${h}</b><span>${p}</span></li>`).join('')}</ol>`;
 const box=(h,p)=>`<section class="mat"><h2>${h}</h2>${p}</section>`;
-const rCam=()=>`<div class="inf"><p>This is the plan for Saturday's training block, 4:00 to 6:00 PM Dallas time. It is a draft, and Ken may change any part of it. Bring your camera, a charged battery and an empty SD card.</p>
-<div class="tbd"><p><b>Not decided yet:</b> the team's frame rate and resolution. Ken will tell us at training.</p></div>
-${box('What we will set up together',steps([
-['Put your camera together','Screw the shoe in tight so the camera cannot wobble or fall.'],
-['Set the frame rate','Everyone uses the same one, because mixed frame rates are hard to edit together.'],
-['Set the shutter speed','Double your frame rate. At 24 frames a second use 1/50, and at 60 use 1/125.'],
-['Take ISO off auto','In a dark plenary, auto ISO makes the brightness jump around in the middle of a shot.'],
-['Use the normal picture profile','Everyone can edit normal footage right away. Log is okay if you know how to edit it, but it takes longer.'],
-['Check each other','Set up your own camera, then have someone look it over before you film.']]))}
-${box('Practice drills','<p><b>Hand off a camera.</b> You both have a grip and they say “got it” before you let go.</p><p><b>Set up an interview in 10 minutes.</b> The tripod is level and locked, the eyes are in the top third, and the shot is in focus.</p><p><b>Load a card in 10 minutes.</b> The footage is on your own SSD in the right folder, it plays, and the card is in MIN\'S BOX.</p>')}
-${box('Before you go film','<p>Take an empty SD card, a full battery and spares. Know your shot list, check your camera settings, and do a short sound test.</p>')}</div>`;
 let fit='w';
 const FITS={h:['Normal video, 16:9',16/9,'It fills the side screens almost exactly. On the center screen it leaves an empty strip on the left and right, about a seventh of the screen on each side.'],w:['Wide video, 2.5:1',2.5,'It fills the whole center screen. On the side screens it leaves an empty strip above and below.'],v:['Phone video, 9:16',9/16,'It only fills a thin piece in the middle of every screen. Save this shape for Instagram.']};
 const stage=()=>{const r=FITS[fit][1],scr=(x,y,w,h,n)=>{const W=Math.min(w,h*r),H=Math.min(h,w/r);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0b1116" stroke="#7a8c99" stroke-width="2"/><rect x="${x+(w-W)/2}" y="${y+(h-H)/2}" width="${W}" height="${H}" fill="#f6ce3f"/><text x="${x+w/2}" y="${y-12}" text-anchor="middle">${n}</text>`};
@@ -452,7 +441,7 @@ const rHotel=()=>`<div class="inf">${PLACES.map(([h,p])=>box(h==='Hotel'?'Addres
 /* ---- guide: room basics only ---- */
 const TART=`<g class="tg"><path class="lg1" d="M62 262h20v88H62zM608 262h20v88h-20z"/><path class="top1" d="M70 150H620L684 250H6z"/><path class="edge" d="M6 250H684v18H6z"/><g><path fill="#114f39" d="M48 128H186L198 150H36z"/><g class="sdc"><path d="M66 98h26l8 8v40H66z"/><path d="M106 92h26l8 8v46h-34z"/><path d="M146 100h22l8 8v38h-30z"/></g><path fill="#1c7d5b" d="M36 146H198V228H36z"/><text x="117" y="195" fill="#fff">COMPLETE</text></g><g><path fill="#2b3944" d="M262 66q0-8 8-8H424q8 0 8 8V178H262z"/><path fill="#e9eef1" d="M271 67H423V170H271z"/><text x="347" y="108" class="sc">Copying</text><path fill="#c3ced6" d="M291 126H403v12H291z"/><path fill="#1d73b5" d="M291 126H363v12H291z"/><path fill="#8f9fab" d="M262 178H432L456 218H238z"/><path fill="#5f707d" d="M238 218H456v8H238z"/><path fill="#6f808d" d="M276 184H418L426 200H268zM322 205h50l3 9h-56z"/></g><g><path fill="#a88410" d="M504 128H642L654 150H492z"/><g class="sdc"><path d="M556 100h26l8 8v40h-34z"/></g><path fill="#f6ce3f" d="M492 146H654V228H492z"/><text x="573" y="195" fill="#17222c">MIN'S BOX</text></g><path class="arr" d="M573 20V78M553 58l20 22 20-22M117 80V22M97 42l20-22 20 22"/></g>`,TABLE='<svg class="tbl" viewBox="0 0 690 352" aria-hidden="true">'+TART+'</svg>';
 MAPS.c={w:690,h:450,p:[],t:[],art:TART+`<g class="tg"><text x="117" y="392" class="h">COMPLETE</text><text x="117" y="418" class="c">Your card is backed up.</text><text x="117" y="440" class="c">Pick it up here</text><text x="347" y="392" class="h">Min's laptop</text><text x="347" y="418" class="c">Copies your card</text><text x="347" y="440" class="c">to the Archive SSD</text><text x="573" y="392" class="h">MIN'S BOX</text><text x="573" y="418" class="c">Put your SD card</text><text x="573" y="440" class="c">in here</text></g>`};
-const hGuide=()=>({k:'ink',h:`${topRow()}<h1>Room basics</h1><p class="w">When you come back to the room</p>`});
+const hGuide=()=>({k:'ink',h:`${topRow()}<h1>Guide</h1><p class="w">Room basics and camera training</p>`});
 const rGuide=()=>`<div class="inf">${box('Your SD card, every time',steps([
 ['You','Copy your SD card to <b>your own SSD</b>. That\'s your working drive.'],
 ['You','Put the SD card in <b>MIN\'S BOX</b>.'],
@@ -460,9 +449,10 @@ const rGuide=()=>`<div class="inf">${box('Your SD card, every time',steps([
 ['Min','Moves your card to the <b>COMPLETE</b> box.'],
 ['You','Pick up your card, <b>format it in your camera</b>, and get ready for the next session.']])+'<div class="tbd"><p><b>Only format a card that came out of the COMPLETE box.</b></p><p>No SSD of your own? Tell Min.</p></div>')}
 ${box('The card table','<button type="button" class="tz" data-act="table" aria-label="Open the card table full screen to zoom in">'+TABLE+'<span>Tap to zoom</span></button><div class="tcap"><div><b>COMPLETE</b>Your card is backed up. Pick it up here</div><div><b>Min\'s laptop</b>Copies your card to the Archive SSD</div><div><b>MIN\'S BOX</b>Put your SD card in here</div></div>')}
-${box('The gear table','<p>Tape marks where things go, so put your gear back in your spot.</p><div class="cardt g2"><div><b>Your spot</b>Camera, lenses, SD cards, charger and batteries</div><div><b>Shared</b>Mics, adapters, cables and lights</div></div><p class="dimp">This is an example. We\'ll set it up once we see how many tables we have.</p>')}</div>`;
+${box('The gear table','<p>Tape marks where things go, so put your gear back in your spot.</p><div class="cardt g2"><div><b>Your spot</b>Camera, lenses, SD cards, charger and batteries</div><div><b>Shared</b>Mics, adapters, cables and lights</div></div><p class="dimp">This is an example. We\'ll set it up once we see how many tables we have.</p>')}
+<div id="camera">${box('Camera training','<div class="tbd"><p><b>TBD.</b> We will add this from the recording of the training.</p></div>')}</div></div>`;
 /* [title, page, search words, line under the title, icon] */
-const INFO={maps:['Map',0,'hotel map floor plan site map cattle barons media room lobby ground level ballroom elevators restrooms','Lobby and ground level','map'],camera:['Camera training',rCam,'Ken frame rate shutter iso log picture profile settings drills orientation','With Ken, Saturday 4:00 to 6:00 PM','team'],workflow:['How we work',rWork,'face deadlines rough cut folder names rules','Film, archive, cut, export','loop'],screens:['Screens and export',rScreens,'stage screen aspect ratio 16:9 2.5:1 size resolution premiere capcut export format h264 mp4 instagram','Video shapes and export steps','screen'],hotel:['Hotel',rHotel,'getting around shuttle parking food','Shuttle, food and parking','bed']};
+const INFO={maps:['Map',0,'hotel map floor plan site map cattle barons media room lobby ground level ballroom elevators restrooms','Lobby and ground level','map'],workflow:['How we work',rWork,'face deadlines rough cut folder names rules','Film, archive, cut, export','loop'],screens:['Screens and export',rScreens,'stage screen aspect ratio 16:9 2.5:1 size resolution premiere capcut export format h264 mp4 instagram','Video shapes and export steps','screen'],hotel:['Hotel',rHotel,'getting around shuttle parking food','Shuttle, food and parking','bed']};
 /* ===== Full-screen floor maps. Drag, fling, pinch, double tap, double tap and slide, wheel, buttons, keys. ===== */
 const FLN={g:'Ground level',l:'Lobby level'};
 const floor=k=>MAPS[k].art||MAPS[k].p.map(([c,d])=>`<path class="${c}" d="${d}"/>`).join('');
@@ -523,7 +513,7 @@ addEventListener('popstate',()=>{const h=location.hash.slice(1);if(okV(h)!==V)sh
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(okV(h)!==V)show(h,{pop:1})});
 /* ---- painting and moving around ---- */
 let V='',MIN=0;const isDay=v=>v in LONG,grp=v=>isDay(v)||v.startsWith('e-')?'sched':v==='people'||v.startsWith('person-')?'people':v.startsWith('team')?'team':v==='guide'?'guide':'info';
-const okV=h=>h==='basics'?'guide':isDay(h)||h==='guide'||h==='people'||h==='team'||h==='team-type'||h==='info'||INFO[h]||h.startsWith('person-')&&PN[h.slice(7)]||h.startsWith('e-')&&blk(h.slice(2))?h:today();
+const okV=h=>h==='basics'||h==='camera'?'guide':isDay(h)||h==='guide'||h==='people'||h==='team'||h==='team-type'||h==='info'||INFO[h]||h.startsWith('person-')&&PN[h.slice(7)]||h.startsWith('e-')&&blk(h.slice(2))?h:today();
 const BAR=[['sched','Timeline',()=>today()],['people','Team',()=>'people'],['team','Gear',()=>'team'],['guide','Guide',()=>'guide'],['info','Info',()=>'info']];
 $('bar').innerHTML=BAR.map(([k,l])=>`<button type="button" data-k="${k}">${line(LI[k])}${l}</button>`).join('');
 const paint=()=>{MIN=Math.floor(T()/6e4);const m=$('main'),a=document.activeElement,key=x=>x&&x.closest&&x.matches('button,select')?[x.id,x.dataset.go,x.dataset.act,x.dataset.k,x.className].join('|'):'',k=key(a),g=m.querySelector('.gt'),sx=g&&g.dataset.v===V?g.scrollLeft:-1;
@@ -558,6 +548,7 @@ ALL.forEach(b=>add({name:b.title,ic:bi(b),kd:'ses',where:`${LONG[dayN(b.d)[0]]},
 PPL.forEach(([id,n,full,role,jobs])=>add({name:n,ic:ROLE[id]?.[0]||'oth',kd:ROLE[id]?.[0]||'oth',where:jobs?role+'. '+jobs:role,go:()=>show('person-'+id)},full+' '+[...new Set(ALL.map(b=>job(id,b)))].join(' ')+({min:' sd card cards backup dit content workflow training',rony:' head of the media team leader',ken:' runner camera training final cuts'}[id]||'')));
 add({name:'Room basics',li:'guide',where:'SD card steps, card table and gear table',go:()=>show('guide')},'guide sd card cards backup min box complete format ssd archive');
 add({name:'Rules video script',li:'map',where:'Shots, lines and takes',go:()=>location.assign('script/')},'script desk shot list scenes lines director editor takes prompter spider-man peter');
+add({name:'Camera training',li:'team',where:'TBD, in Guide',go:()=>{show('guide');$('camera').scrollIntoView({block:'center'})}},'ken frame rate shutter iso log picture profile settings drills');
 for(const k in INFO)add({name:INFO[k][0],li:INFO[k][4],where:INFO[k][3],go:()=>show(k)},INFO[k][2]);
 PLACES.forEach(([h,p])=>add({name:h,li:'bed',where:p,go:()=>show('hotel')}));
 for(const f in MAPS)MAPS[f].t.forEach((r,i)=>add({name:r[0]==='Cattle Barons'?'Media room (Cattle Barons)':r[0],li:'map',where:`On the ${FLN[f].toLowerCase()} map`,go:()=>openMap(f,i)},'room map'));
