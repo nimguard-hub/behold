@@ -95,6 +95,7 @@ li:not(:last-child)>.ev>.cap::after{content:"";position:absolute;left:25px;top:c
 .loop{display:block;width:100%;max-width:380px;margin:14px auto 6px}.loop circle{fill:var(--c)}.loop text{text-anchor:middle;fill:var(--on,#fff)}.loop .ll{font-size:32px;font-weight:750}.loop .lw{font-size:15px;font-weight:600}.loop .la{fill:none;stroke:var(--mute);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.loop .lc{fill:var(--ink);font-size:25px;font-weight:750}.loop .lr{fill:var(--mute);font-size:15px}
 .fs{margin-top:32px}.fs h2{font-size:21px}.fh{display:flex;gap:14px;align-items:flex-start}.fh>i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--on,#fff);font-weight:750;font-size:23px;font-style:normal}.fh>div{min-width:0}.inf .fh p{margin-top:2px;color:var(--ink2)}.fs .ls{margin-top:6px}.inf .mat .ls p,.inf .ls p{margin-top:0}.fs+.fs{border-top:1px solid var(--soft);padding-top:26px;margin-top:20px}#contacts,#conference,#hotel,#camera{scroll-margin-top:190px}.df{margin:12px 0 0}.df>div{padding:9px 0}.df dt{font-weight:650}.df dd{margin:1px 0 0;color:var(--ink2)}.df dd a{color:#1d73b5;font-weight:600;overflow-wrap:anywhere;text-decoration:none;display:inline-block;padding:5px 0;margin:-5px 0}@media (prefers-color-scheme:dark){.df dd a{color:#79bdf0}}
 .mth{border-radius:18px;background:var(--ground);padding:12px 12px 0}.mth svg{display:block;width:100%;height:auto}.ti.mor{background:#ff9d2e;color:#17222c}.inf>.mrm{margin-top:0}
+.pgd{font-size:17px;font-weight:700;margin-top:24px}.prgm{margin-top:6px}.prgm li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.prgm span{color:var(--ink2);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}.prgm b{font-weight:650}.prgm i{display:block;font-style:normal;color:var(--ink2)}@media (min-width:600px){.prgm li{grid-template-columns:172px minmax(0,1fr)}}.prgm+.df{margin-top:24px}
 a.rw{color:inherit;text-decoration:none}a.tb{display:inline-flex;align-items:center;text-decoration:none}
 
 /* gear */
@@ -503,15 +504,14 @@ const hMap=()=>({k:'ink',h:`${topRow()}<h1>Hotel map</h1><p class="w">Tap a floo
 const mth=k=>`<section class="mat"><h2>${FLN[k]}</h2><button type="button" class="tz mth" data-act="map" data-k="${k}" aria-label="Open the ${FLN[k].toLowerCase()} map full screen"><svg class="fl" viewBox="-6 -6 ${MAPS[k].w+12} ${MAPS[k].h+12}" aria-hidden="true">${floor(k)}</svg><span>Tap to zoom</span></button></section>`;
 const rMap=()=>`<div class="inf"><ol class="ls mrm"><li><button type="button" class="rw" data-act="map" data-k="g" data-r="${MAPS.g.t.findIndex(x=>x[0]==='Cattle Barons')}"><i class="ti mor">${line(LI.pin,2)}</i><div><h3>Our media room: Cattle Barons</h3><p>Ground level, orange on the map</p></div></button></li></ol>${mth('g')}${mth('l')}</div>`;
 /* ---- info: conference and hotel ---- */
-const CONF=[['When','Monday, December 28 to Thursday, December 31, 2026. The media team started Saturday, December 26.'],
-['Where','Hyatt Regency DFW International Airport, in Dallas, Texas'],
-['Theme','To The Ends, from Matthew 28:19-20'],
-['Registration','The line opens Monday at 3:00 PM.'],
-['Plenary topics','Monday night: Christ as Savior. Tuesday night: Christ as Lord. Wednesday night: Ambassadors for Christ.'],
-['Last day','Campus time is Thursday morning. Be out of your room by 12:00 PM.']];
-const CLINK=[['Website','highercallingconference.org','https://highercallingconference.org/'],['Instagram','@highercallingconf','https://www.instagram.com/highercallingconf/'],['General questions','info@highercallingconference.org','mailto:info@highercallingconference.org'],['Registration and payments','register@highercallingconference.org','mailto:register@highercallingconference.org']];
-const hInfo=()=>({k:'ink',h:`${topRow()}<h1>Info</h1><p class="w">The conference and the hotel</p>`});
-const rInf=()=>`<div class="inf"><section class="mat" id="conference"><h2>The conference</h2><dl class="df">${CONF.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}${CLINK.map(([a,b,u])=>`<div><dt>${a}</dt><dd><a href="${u}">${b}</a></dd></div>`).join('')}</dl></section>
+// The Program tab of the Media News 2026 sheet (Dec 25 copy). Each row there is 30 minutes.
+const PROG=[['Monday, December 28',[['11:00 AM - 3:30 PM','Pre-Conference'],['3:30 - 7:00 PM','Registration'],['7:00 - 10:00 PM','Plenary I','Christ as Savior'],['10:00 - 11:30 PM','Small Group']]],
+['Tuesday, December 29',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 10:30 AM','Plenary II'],['10:30 AM - 12:00 PM','Elective Seminars I'],['12:00 - 1:30 PM','Lunch'],['1:30 - 3:00 PM','Elective Seminars II'],['3:00 - 5:30 PM','Regional Competitions'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary III','Christ as Lord'],['10:00 - 11:30 PM','Small Group']]],
+['Wednesday, December 30',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 11:00 AM','Plenary IV'],['11:00 AM - 12:30 PM','LTC'],['12:30 - 2:00 PM','Lunch'],['2:00 - 5:30 PM','Missions Fair'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary V','Ambassadors for Christ'],['10:00 - 11:30 PM','Small Group']]],
+['Thursday, December 31',[['8:00 - 9:30 AM','Breakfast'],['9:30 - 11:00 AM','Campus Breakout Time','Travel Day'],['11:00 AM - 12:00 PM','Pack-up & Check-Out by 12pm'],['12:00 PM','Goodbye']]]];
+const CLINK=[['Website','highercallingconference.org','https://highercallingconference.org/'],['Instagram','@highercallingconf','https://www.instagram.com/highercallingconf/']];
+const hInfo=()=>({k:'ink',h:`${topRow()}<h1>Info</h1><p class="w">Conference program and hotel</p>`});
+const rInf=()=>`<div class="inf"><section class="mat" id="conference"><h2>Program</h2>${PROG.map(([d,l])=>`<h3 class="pgd">${d}</h3><ol class="prgm">${l.map(([t,n,x])=>`<li><span>${t.replace(' - ','–')}</span><div><b>${esc(n)}</b>${x?`<i>${x}</i>`:''}</div></li>`).join('')}</ol>`).join('')}<dl class="df">${CLINK.map(([a,b,u])=>`<div><dt>${a}</dt><dd><a href="${u}">${b}</a></dd></div>`).join('')}</dl></section>
 <section class="mat" id="hotel"><h2>The hotel</h2><dl class="df">${PLACES.map(([h,p])=>`<div><dt>${h==='Hotel'?'Address':esc(h)}</dt><dd>${esc(p).replace(/\b(\d{3})-(\d{3})-(\d{4})\b/g,(m,a,b,c,i,f)=>`<a href="${/text $/.test(f.slice(0,i))?'sms':'tel'}:+1${a}${b}${c}">${m}</a>`)}</dd></div>`).join('')}</dl></section></div>`;
 /* ===== Full-screen floor maps. Drag, fling, pinch, double tap, double tap and slide, wheel, buttons, keys. ===== */
 const FLN={g:'Ground level',l:'Lobby level'};
@@ -612,7 +612,8 @@ add({name:'Camera training',li:'team',where:'TBD, in Guide',go:()=>{show('guide'
 for(const k in INFO)add({name:INFO[k][0],li:INFO[k][4],where:INFO[k][3],go:()=>show(k)},INFO[k][2]);
 const toI=id=>()=>{show('info');$(id).scrollIntoView({block:'start'})};
 add({name:'Hotel map',li:'map',where:'Lobby and ground level',go:()=>show('maps')},'floor plan site map cattle barons media room ballroom elevators restrooms');
-CONF.concat(CLINK).forEach(([h,p])=>add({name:h,li:'info',where:p,go:toI('conference')},'conference'));
+add({name:'Program',li:'info',where:'The conference, Monday to Thursday',go:toI('conference')},'conference schedule plenary seminars small group ltc missions fair regional competitions breakfast lunch dinner registration');
+CLINK.forEach(([h,p])=>add({name:h,li:'info',where:p,go:toI('conference')},'conference'));
 PLACES.forEach(([h,p])=>add({name:h,li:'bed',where:p,go:toI('hotel')},'hotel'));
 for(const f in MAPS)MAPS[f].t.forEach((r,i)=>add({name:r[0]==='Cattle Barons'?'Media room (Cattle Barons)':r[0],li:'map',where:`On the ${FLN[f].toLowerCase()} map`,go:()=>openMap(f,i)},'room map'));
 TEAM.forEach(([n,,it],p)=>it.forEach((x,i)=>add({name:x[0],k:x[1],li:'team',note:x[3],c:x[4],where:n+' is bringing this',go:()=>{show('team');const el=$(`g-${p}-${i}`);el.classList.add('found');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('found'),4000)}})));
