@@ -530,7 +530,6 @@ const hGuide=()=>({k:'ink',h:`${topRow()}<h1>Guide</h1><p class="w">How we work,
 const rFmt=()=>`<section class="fs" id="formats"><h2>Formatting standards</h2>
 <div class="fmt">${[['Center screen','3840 × 1536','2.5:1, extra wide',75,30],['Side screens','1920 × 1080','16:9, normal',75,42],['Instagram Reels','1080 × 1920','9:16, tall',36,64]].map(([n,z,x,w,h])=>`<div><svg viewBox="0 0 80 68" aria-hidden="true"><rect x="${40-w/2}" y="${66-h}" width="${w}" height="${h}" rx="4"/></svg><b>${n}</b><span>${z}</span><small>${x}</small></div>`).join('')}</div>
 <dl class="fml"><div><dt>Camera folder</dt><dd><b>HC26_NAT</b>HC26 and your name</dd></div><div><dt>Finished file</dt><dd><b>HC26_Day2_P3_<wbr>Highlights</b>Day, plenary and title</dd></div><div><dt>File type</dt><dd><b>MP4, H.264</b></dd></div><div><dt>Frame rate</dt><dd><b>29.97 fps</b>Slow motion: 59.94</dd></div><div><dt>Shutter</dt><dd><b>1/60</b>Slow motion: 1/125</dd></div><div><dt>Color</dt><dd><b>No log by default</b>Sony: S-Cinetone. Canon: Neutral or Standard</dd></div></dl>
-<p class="dit">Production has not confirmed the sizes, frame rate or file type yet.</p>
 <ol class="ls">${grow('names')}${grow('screens')}</ol></section>`;
 const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>Workflow</h2><p>From camera to plenary</p>${FLOW}</section>
 <div id="cardtable">${rTable()}</div>
