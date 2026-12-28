@@ -528,7 +528,7 @@ const hInf=k=>({k:'ink',h:`${topRow(k==='program'?back('info','Info'):back('guid
 const grow=k=>`<li><button type="button" class="rw" data-go="${k}">${tile('ses',line(LI[INFO[k][4]],2))}<div><h3>${INFO[k][0]}</h3><p>${INFO[k][3]}</p></div></button></li>`;
 const gsec=(h,t,rows,more='')=>`<section class="fs"><div class="fh"><div><h2>${h}</h2><p>${t}</p></div></div><ol class="ls">${rows}</ol>${more}</section>`;
 const hGuide=()=>({k:'ink',h:`${topRow()}<h1>Guide</h1><p class="w">How we work, step by step</p>`});
-const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>How we work</h2><p>From camera to plenary</p>${FLOW}</section>
+const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>Workflow</h2><p>From camera to plenary</p>${FLOW}</section>
 <section class="fs" id="safety"><h2>Safety and handling</h2><ol class="ls">${grow('handle')}${grow('safe')}</ol></section>
 ${gsec('Film','Go film, record and take photos.',`<li><a class="rw" href="script/">${tile('ses',line(LI.page,2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li>${grow('names')}<li class="cr" id="camera">${tile('ses',line(LI.team,2))}<div><h3>Camera training</h3><p><b>TBD.</b> We will add this from the recording</p></div></li>`)}
 ${gsec('Archive',"Copy your card to your own SSD, then put the card in MIN'S BOX. Min copies it to the Archive SSD.",grow('cards'),`<div id="cardtable">${rTable()}</div>`)}
@@ -653,7 +653,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V&&!$('md
 /* ---- search ---- */
 ALL.forEach(b=>add({name:b.title,ic:bi(b),kd:'ses',where:`${LONG[dayN(b.d)[0]]}, ${vtime(b)}`,note:b.sub,go:()=>show('e-'+b.id)},SUBD[b.d]));
 PPL.forEach(([id,n,full,role,jobs])=>add({name:n,ic:ROLE[id]?.[0]||'oth',kd:ROLE[id]?.[0]||'oth',where:jobs?role+'. '+jobs:role,go:()=>show('person-'+id)},full+' '+[...new Set(ALL.map(b=>job(id,b)))].join(' ')+({min:' sd card cards backup dit content workflow training',rony:' head of the media team leader',ken:' runner camera training final cuts'}[id]||'')));
-add({name:'How we work',li:'guide',where:'From camera to plenary, in Guide',go:()=>{show('guide');$('flow').scrollIntoView({block:'start'})}},'guide workflow steps film copy edit ken min production archive plenary ssd');
+add({name:'Workflow',li:'guide',where:'From camera to plenary, in Guide',go:()=>{show('guide');$('flow').scrollIntoView({block:'start'})}},'how we work guide steps film copy edit ken min production archive plenary ssd');
 add({name:'Rules video script',li:'map',where:'Shots, lines and takes',go:()=>location.assign('script/')},'script desk shot list scenes lines director editor takes prompter spider-man peter');
 add({name:'Camera training',li:'team',where:'TBD, in Guide',go:()=>{show('guide');$('camera').scrollIntoView({block:'center'})}},'ken frame rate shutter iso log picture profile settings drills');
 add({name:'Media room layout',li:'map',where:'Cattle Barons, in Guide',go:()=>{show('guide');$('roomplan').scrollIntoView({block:'start'})}},'media room layout cattle barons dit table workstation tables chairs snacks tripods seats equipment gear');
