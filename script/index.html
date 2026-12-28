@@ -25,7 +25,7 @@ textarea{resize:vertical;display:block}
 .txt{background:none;padding:8px 10px;color:var(--dim)}
 :focus-visible{outline:3px solid var(--foc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{color:var(--dim)}.small{font-size:14px}
-.sg{display:flex;background:var(--soft);border-radius:12px;padding:3px;width:fit-content;max-width:100%}.sg button{min-height:42px;padding:6px 14px;border-radius:9px;background:none;color:var(--dim);font-size:15px}.sg [aria-pressed=true]{background:var(--page);color:var(--ink)}
+.sg{display:flex;background:var(--soft);border-radius:12px;padding:3px;width:fit-content;max-width:100%}.sg button{min-height:42px;padding:6px 14px;border-radius:9px;background:none;color:var(--dim);font-size:15px}.sg.jj{display:grid;grid-template-columns:1.3fr 1fr 1.15fr 1fr;width:100%;max-width:640px;margin-top:12px}.sg.jj button{padding:6px 2px;font-size:14px;line-height:1.2}.sg [aria-pressed=true]{background:var(--page);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* header */
@@ -114,7 +114,7 @@ dialog{border:0;border-radius:22px;background:var(--page);color:var(--ink);paddi
 <main>
 <section id="v-film" hidden><div id="strip" role="group" aria-label="Today's filming order"></div><div id="fseg" class="sg" role="group" aria-label="Show"></div><div class="cols"><div id="shots"></div><div><div id="crew"></div><div id="lines0"></div></div></div></section>
 <section id="v-edit" hidden><div id="eseg" class="sg" role="group" aria-label="Show scenes"></div><div id="elist" style="margin-top:14px"></div></section>
-<section id="v-script" hidden><div id="sseg" class="sg" role="group" aria-label="Script pages"></div><div class="two" id="two">
+<section id="v-script" hidden><div id="sseg" class="sg" role="group" aria-label="Script pages"></div><div id="jseg" class="sg jj" role="group" aria-label="Jameson scenes" hidden></div><div class="two" id="two">
 <aside><input id="q" type="search" placeholder="Search" aria-label="Search scripts"><div id="list"></div></aside>
 <div>
 <div id="v-rules" hidden><div id="rview"></div></div>
@@ -165,6 +165,7 @@ let prefs={fs:44,flip:false,clean:false};try{Object.assign(prefs,JSON.parse(loca
 const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(prefs))}catch{}};
 const say=t=>$('msg').textContent=t;
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS.includes(prefs.tab5)?prefs.tab5:'film';
+const JJ=()=>inTab('script').filter(x=>/Jameson/i.test(x.cast||'')); // Min's newsroom scenes, each with its own tab
 let day=null,scn=null,shot=null,part='shots',filt='all',sub='scenes',cur=null,openE=new Set();
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 
@@ -319,10 +320,11 @@ $('elist').oninput=e=>{const id=e.target.dataset.ask;if(id)touch(id,{ask:e.targe
 /* ---- script ---- */
 function openS(id){tab='script';sub='scenes';cur=id;$('q').value='';hash();draw();scrollTo(0,0)}
 function script(){
-  const R=sub==='rules',s=items.get(cur),a=inTab('script');
-  put('hero',`<div><h2>${R?'What the video has to teach':'The whole script'}</h2><p>${R?'Each rule, and the scene that shows it':`${a.length} scenes, about ${mmss(a.reduce((n,x)=>n+secs(x.body),0))} of spoken lines`}</p></div>`);
-  seg('sseg',[['scenes','Scenes'],['rules','Rules']],sub);
-  $('two').className=R?'two solo':'two';document.querySelector('aside').hidden=R||small.matches&&!!s;
+  const R=sub==='rules',J=sub==='jjj',a=inTab('script');if(J&&!JJ().some(x=>x.id===cur))cur=JJ()[0]?.id;const s=items.get(cur);
+  put('hero',`<div><h2>${J?'J. Jonah Jameson':R?'What the video has to teach':'The whole script'}</h2><p>${J?`${JJ().length} live news scenes`:R?'Each rule, and the scene that shows it':`${a.length} scenes, about ${mmss(a.reduce((n,x)=>n+secs(x.body),0))} of spoken lines`}</p></div>`);
+  seg('sseg',[['scenes','Scenes'],['jjj','JJJ'],['rules','Rules']],sub);
+  $('jseg').hidden=!J;seg('jseg',JJ().map(x=>[x.id,esc(info(x).name)]),cur);$('bk').hidden=J;
+  $('two').className=R||J?'two solo':'two';document.querySelector('aside').hidden=R||J||small.matches&&!!s;
   $('v-rules').hidden=!R;$('v-whole').hidden=R||!!s;$('ed').hidden=R||!s;
   if(R)return rules();
   const q=$('q').value.toLowerCase(),l=a.filter(x=>(x.title+' '+x.body).toLowerCase().includes(q));
@@ -338,6 +340,7 @@ function rules(){
     return`<div class="rule"><b>${esc(q.n)}</b><div><h3>${esc(q.t)}</h3><ul>${q.x.map(([d,t])=>`<li${d?' class="sub"':''}>${esc(t)}</li>`).join('')}</ul></div><div class="links">${k.length?'':z.length?'<p>No scene of its own. Only a shot in:</p>':'<p>No scene yet</p>'}${[...k,...z].map(x=>`<button data-open="${esc(x.id)}">${esc(info(x).label)}: ${esc(info(x).name)}<br><span class="small dim">${stage(x)[1]}</span></button>`).join('')}</div></div>`}).join(''));
 }
 $('sseg').onclick=e=>{const b=e.target.closest('button');if(b){sub=b.dataset.k;cur=null;$('q').value='';draw()}};
+$('jseg').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};
 $('q').oninput=()=>script();
 $('list').onclick=e=>{const b=e.target.closest('button');if(b)openS(b.dataset.id)};
 for(const v of['rview','wsheet'])$(v).onclick=e=>{const b=e.target.closest('[data-open]');if(b)openS(b.dataset.open)};
@@ -351,7 +354,7 @@ $('read').onclick=()=>openRd(items.get(cur));
 /* ---- moving around ---- */
 const hash=()=>{prefs.tab5=tab;keep();if(location.hash.slice(1)!==tab)location.hash=tab};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;cur=null;shot=null;hash();draw();scrollTo(0,0)};
-addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t.startsWith('s='))return receive();if(TABS.includes(t)&&t!==tab){tab=t;draw()}});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t.startsWith('s='))return receive();if(t==='jjj'){tab='script';sub='jjj';cur=null;return draw()}if(TABS.includes(t)&&t!==tab){tab=t;draw()}});
 function draw(){
   for(const b of $('tabs').children)b.toggleAttribute('aria-current',b.dataset.t===tab);
   if(!loaded)return;if(cur&&!items.has(cur))cur=null;
@@ -464,7 +467,7 @@ $('rd').onkeydown=e=>{if(e.key===' '&&!/BUTTON|INPUT|SELECT/.test(e.target.tagNa
 const ro=new ResizeObserver(()=>{if($('rd').open)refit(()=>{})});ro.observe(v);
 
 /* ---- start ---- */
-load();loaded=true;say('');draw();receive();
+load();loaded=true;say('');if(location.hash==='#jjj'){tab='script';sub='jjj'}draw();receive();
 // pick up a newer version of the page when someone comes back to it
 {let at=Date.now();document.addEventListener('visibilitychange',async()=>{if(document.hidden||!location.protocol.startsWith('http')||Date.now()-at<6e4)return;at=Date.now();try{const x=await fetch(location.pathname,{method:'HEAD',cache:'no-cache'}),t=x.ok&&x.headers.get('last-modified');if(!t||Date.parse(t)<=Date.parse(document.lastModified)+2e3||document.querySelector('dialog[open]')||typing(document.body)||sessionStorage.getItem('sd-new')===t)return;sessionStorage.setItem('sd-new',t);location.reload()}catch{}})}
 }
