@@ -442,7 +442,7 @@ ${box('One video for every screen','<p>Make it wide, and keep faces and words in
 <div class="tbd"><p><b>Not confirmed yet:</b> the stage plan and the screens\' exact pixel size.</p></div></div>`;
 // Steps come from the makers' manuals, checked Dec 26 and 28, 2026. The Canon R manual was not in reach, so it says so.
 const cam=(n,w,b)=>`<details class="cam"><summary><b>${n}</b><span>${w}</span></summary>${b}</details>`,SSD='Copy the card to your SSD, then name that folder with HC26 and your name, like <b>HC26_MIN</b>. Leave the file names alone.';
-const rNames=()=>`<div class="inf"><p>Tap your camera. Do this once, before you film.</p>
+const rNames=()=>`<div class="inf"><p>Tap your camera.</p>
 ${cam('Sony A7 IV','Nathan, Isaac, Jonah',steps([
 ['Go to manual video','Turn the dial to movie, then the mode dial to <b>M</b>.'],
 ['Pick 4K','MENU, <b>Shooting</b>, <b>Image Quality</b>, <b>File Format</b>, <b>XAVC S 4K</b>.'],
@@ -450,7 +450,8 @@ ${cam('Sony A7 IV','Nathan, Isaac, Jonah',steps([
 ['Set the shutter','Turn the rear dial until it says <b>1/60</b>.'],
 ['Set the color','MENU, <b>Exposure/Color</b>, <b>Color/Tone</b>, <b>Picture Profile</b>, <b>PP11</b>. That is S-Cinetone.'],
 ['Name your videos','MENU, <b>Shooting</b>, <b>File</b>, <b>File Settings</b>. Set <b>File Name Format</b> to <b>Title</b>, then type <b>HC26_NAT_</b> with your name in <b>Title Name Settings</b>.'],
-['Name your photos','<b>Shooting</b>, <b>File</b>, <b>File/Folder Settings</b>, <b>Set File Name</b>. Type 3 letters, like <b>ISA</b>.']])+'<p class="dit">Use a card bigger than 32 GB. Smaller cards lock the video name.</p>')}
+['Name your photos','<b>Shooting</b>, <b>File</b>, <b>File/Folder Settings</b>, <b>Set File Name</b>. Type 3 letters, like <b>ISA</b>.'],
+['Format your card','MENU, <b>Shooting</b>, <b>Media</b>, <b>Format</b>. Only after it is in the green SAFE TO FORMAT square.']])+'<p class="dit">Use a card bigger than 32 GB. Smaller cards lock the video name.</p>')}
 ${cam('Canon R5 and R6','Rony, Ken, Ethan Kim',steps([
 ['Go to manual video','R6: turn the mode dial to movies, then red camera tab, <b>Shooting mode</b>, <b>Movie manual exp.</b> R5: press MODE and turn the main dial to movie manual exposure.'],
 ['Set 4K and 29.97','Red camera tab, <b>Movie rec quality</b>, <b>Movie rec. size</b>. Pick <b>4K</b>, <b>29.97</b>, <b>IPB</b>. If you only see 25, go to the wrench tab, <b>Video system</b>, <b>For NTSC</b>.'],
@@ -458,28 +459,33 @@ ${cam('Canon R5 and R6','Rony, Ken, Ethan Kim',steps([
 ['Turn log off','Red camera tab, <b>Canon Log settings</b>. Make sure Canon Log is off.'],
 ['Set the color','Red camera tab, <b>Picture Style</b>, <b>Neutral</b> or <b>Standard</b>.'],
 ['Name your folder','Wrench tab, <b>Record func+card/folder sel.</b>, <b>Folder</b>, <b>Create folder</b>. Then <b>Change folder name</b> and type 5 characters, like <b>KEN__</b> or <b>RONY_</b>.'],
-['Name your files','Wrench tab, <b>File name</b>, <b>Change User setting1</b>. Type 4 characters, like <b>KEN_</b>. Then choose <b>File name</b> again and pick it.']])+'<p class="dit">Canon has no room for HC26, so just use your name. Ethan Kim is ETK.</p>')}
+['Name your files','Wrench tab, <b>File name</b>, <b>Change User setting1</b>. Type 4 characters, like <b>KEN_</b>. Then choose <b>File name</b> again and pick it.'],
+['Format your card','Wrench tab, <b>Format card</b>. Only after it is in the green SAFE TO FORMAT square.']])+'<p class="dit">Canon has no room for HC26, so just use your name. Ethan Kim is ETK.</p>')}
 ${cam('Canon R','Rony','<p>Follow the R5 steps. We could not check this model, so its menus may look different. If 4K looks too zoomed in, use Full HD.</p>')}
 ${cam('DJI Osmo Pocket 3','Nathan, Min',steps([
 ['Set 4K and 30','Swipe up. Pick <b>4K</b>, <b>30</b> and <b>16:9</b>.'],
 ['Turn log off','Swipe left and tap <b>PRO</b>. Set <b>Colors</b> to <b>Normal</b>.'],
 ['Set the shutter','Still in PRO, set <b>Exposure</b> to <b>M</b>, then the shutter to <b>1/60</b>.'],
-['Name it','Swipe down, <b>Settings</b>, <b>Naming Management</b>. Set the folder and file name to 3 letters, like <b>NAT</b> or <b>MIN</b>.']]))}
+['Name it','Swipe down, <b>Settings</b>, <b>Naming Management</b>. Set the folder and file name to 3 letters, like <b>NAT</b> or <b>MIN</b>.'],
+['Format your card','Swipe down, <b>Settings</b>, <b>Format</b>. Only after it is in the green SAFE TO FORMAT square.']]))}
 ${cam('GoPro Hero 12','Ethan Kim, Evan',steps([
 ['Turn on Pro controls','Swipe down, swipe left, then tap <b>Controls</b> until it says Pro.'],
 ['Match US lights','Swipe down, swipe left, <b>Preferences</b>, <b>General</b>, <b>Anti-Flicker</b>, <b>60Hz</b>.'],
 ['Set 4K and 30','In Video mode, pick <b>4K</b> and <b>30</b>.'],
 ['Turn log off','In the video settings, keep the profile on <b>Standard</b>, not Log.'],
-['Name it later',SSD]]))}
+['Name it later',SSD],
+['Format your card','Swipe down, swipe left, <b>Preferences</b>, <b>Reset</b>, <b>Format SD Card</b>. Only after it is in the green SAFE TO FORMAT square.']]))}
 ${cam('Insta360','Ethan Man, Min (GO Ultra)',steps([
 ['Set 4K and 30','Swipe up. Pick <b>4K</b> and <b>30</b>.'],
 ['Turn log off','Swipe left from the right edge. Make sure <b>I-Log</b> is off.'],
-['Name it later',SSD]])+'<p class="dit">These steps are for the GO Ultra. Other models may look different.</p>')}
+['Name it later',SSD],
+['Format your card','On the Action Pod, swipe down, <b>Settings</b>, <b>SD Card</b>, <b>Format</b>. Only after it is in the green SAFE TO FORMAT square.']])+'<p class="dit">These steps are for the GO Ultra. Other models may look different.</p>')}
 ${cam('Canon handheld 4K','Min',steps([
 ['Set 4K','MENU, <b>Recording Setup</b>, <b>Resolution</b>, <b>3840x2160</b>.'],
 ['Set 29.97','MENU, <b>Recording Setup</b>, <b>Frame Rate</b>, <b>29.97P</b>.'],
 ['Set the shutter','Set the shooting mode to <b>Manual Exposure</b>. Then <b>FUNC</b>, <b>Shutter Speed</b>, <b>1/60</b>.'],
-['Name it later',SSD]]))}
+['Name it later',SSD],
+['Format your card','MENU, <b>Recording Setup</b>, <b>Initialize</b>. Only after it is in the green SAFE TO FORMAT square.']]))}
 ${cam('Meta glasses','Priscilla','<p>Nothing to set. The videos go to your phone, so move them to a folder on your SSD named <b>HC26_PRI</b>.</p>')}
 <p class="dit">Too bright outside? Close the aperture or use an ND filter first. If you have neither, raise the shutter.</p></div>`;
 const szs='Center screen <b>3840 × 1536</b>, side screens <b>1920 × 1080</b>, Reels <b>1080 × 1920</b>.';
@@ -532,13 +538,6 @@ const rRhythm=()=>`<div class="inf"><section class="mat">${steps([
 ${box('Deadlines','<p><b>4 hours before it plays:</b> the rough cut is ready to watch.</p><p><b>3 hours before:</b> a team lead has given notes.</p><p><b>1 hour before:</b> a team lead has said yes, and the final video is with Ken or Min.</p>')}</div>`;
 const rTable=()=>`${box('The DIT table','<p class="dit">DIT: Digital Imaging Technician, the person who backs up our footage (Min).</p>'+TABLE)}`;
 const rPlan=()=>box('Media room layout','<p>Cattle Barons, ground level. Things may still move.</p><button type="button" class="tz" data-act="table" data-k="r" aria-label="Open the media room layout full screen to zoom in"><svg class="tbl" viewBox="0 0 736 474" aria-hidden="true">'+ROOMART+'</svg><span>Tap to zoom and see names</span></button>');
-const rCards=()=>`<div class="inf">${box('The five steps',steps([
-['You','Copy your SD card to <b>your own SSD</b>. That\'s your working drive.'],
-['You','Put the SD card in <b>NOT BACKED UP</b>, the red tape square on the DIT table.'],
-['Min','Copies your card to the <b>Archive SSD</b>.'],
-['Min','Moves your card to <b>SAFE TO FORMAT</b>, the green tape square on the DIT table.'],
-['You','Pick up your card, <b>format it in your camera</b>, and get ready for the next session.']])+'<div class="tbd"><p><b>Only format a card that came from the green SAFE TO FORMAT square.</b></p><p>No SSD of your own? Tell Min.</p></div>')}
-${box('Format it in your camera',`<dl class="fml">${[['Sony A7 IV','MENU, <b>Shooting</b>, <b>Media</b>, <b>Format</b>'],['Canon R5, R6, R','Wrench tab, <b>Format card</b>'],['Osmo Pocket 3','Swipe down, <b>Settings</b>, <b>Format</b>'],['GoPro Hero 12','Swipe down, swipe left, <b>Preferences</b>, <b>Reset</b>, <b>Format SD Card</b>'],['Insta360 GO Ultra','Action Pod: swipe down, <b>Settings</b>, <b>SD Card</b>, <b>Format</b>'],['Canon handheld 4K','MENU, <b>Recording Setup</b>, <b>Initialize</b>']].map(([a,b])=>`<div class="in"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}</div>`;
 const rHandle=()=>`<div class="inf">${box('Your spot','<p><b>Put your name on your gear</b> with tape, and put it back in the same spot.</p><p><b>Ask before you borrow anything,</b> even a cable.</p>')}
 ${box('Cameras','<p><b>Wear the strap.</b> Put it around your neck or wrist any time the camera is in your hands.</p><p><b>Hand it over slowly.</b> You both have a grip, and they say “got it” before you let go.</p><p><b>Never leave it alone outside the media room.</b> Not on a chair, not on the floor, and not on a tripod with nobody next to it.</p><p><b>Coming in from the cold?</b> Leave the camera in its closed bag for about 30 minutes so water does not form inside.</p>')}
 ${box('Lenses','<p><b>Turn the camera off first.</b> Point it down while you change the lens, and do it quickly so dust stays out.</p><p><b>Never touch the glass or the sensor.</b> Use a lens cloth, not your shirt.</p><p><b>Cap it when you are done.</b> Put a cap on both ends of the lens, and on the camera if it has no lens.</p><p><b>Hold big lenses from below.</b> With a 70-200mm, carry the weight by the lens, not by the camera.</p>')}
@@ -556,8 +555,7 @@ const INFO={program:['Official program schedule',rProg,'program conference sched
 handle:['Handle the gear',rHandle,'safety handling handle camera lens lenses strap sensor tripod gimbal battery batteries swollen charge power strip sd card eject format mic cable light care drop','Cameras, lenses and batteries','shield'],
 safe:['Keep people safe',rSafe,'safety emergency 911 hurt injury exit aisle cable tape trip kids children permission consent lost missing broken wet water sick','Exits, cables and emergencies','people'],
 rhythm:['Plan your day',rRhythm,'battle rhythm schedule daily routine morning meeting charge batteries sleep how we work deadline deadlines rough cut notes final','Daily rhythm and deadlines','sched'],
-names:['Set up your camera',rNames,'camera settings folder and file names naming hc26 etm etk ethan canon r5 r6 r sony a7 iv dji osmo pocket gopro insta360 go ultra vixia g50 meta glasses frame rate shutter log s-cinetone picture style 29.97 30p 4k','Frame rate, shutter, color and names','team'],
-cards:['Back up and format your card',rCards,'sd card cards backup not backed up red green tape min box complete safe to format initialize ssd archive card dit table digital imaging technician','Every time you finish filming','card'],
+names:['Set up your camera',rNames,'camera settings folder and file names naming hc26 etm etk ethan canon r5 r6 r sony a7 iv dji osmo pocket gopro insta360 go ultra vixia g50 meta glasses frame rate shutter log s-cinetone picture style 29.97 30p 4k format sd card initialize','Settings, names and formatting','team'],
 premiere:['Edit in Premiere Pro',rPrem,'premiere pro sequence settings timebase export format h264 mp4 size resolution','Set up and export','screen'],
 davinci:['Edit in DaVinci Resolve',rDav,'davinci resolve da vinci project settings timeline deliver render export format h264 mp4 size resolution','Set up and export','screen'],
 capcut:['Edit in CapCut',rCap,'capcut cap cut ratio export format h264 mp4 reels','Set up and export','screen'],
@@ -572,7 +570,7 @@ const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>Workflow
 <div id="cardtable">${rTable()}</div>
 ${rFmt()}
 <div id="roomplan">${rPlan()}</div>
-<section class="fs" id="more"><h2>How to</h2><ol class="ls">${['names','cards','premiere','davinci','capcut','screens','handle','safe','rhythm'].map(grow).join('')}<li><a class="rw" href="script/">${tile('ses',line(LI.page,2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li><li class="cr" id="camera">${tile('ses',line(LI.team,2))}<div><h3>Camera training</h3><p><b>TBD.</b> We will add this from the recording</p></div></li></ol></section></div>`;
+<section class="fs" id="more"><h2>How to</h2><ol class="ls">${['names','premiere','davinci','capcut','screens','handle','safe','rhythm'].map(grow).join('')}<li><a class="rw" href="script/">${tile('ses',line(LI.page,2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li><li class="cr" id="camera">${tile('ses',line(LI.team,2))}<div><h3>Camera training</h3><p><b>TBD.</b> We will add this from the recording</p></div></li></ol></section></div>`;
 /* ---- map ---- */
 const hMap=()=>({k:'ink',h:`${topRow()}<h1>Hotel map</h1><p class="w">Tap a map to zoom in and see the room names</p>`});
 const mth=k=>`<section class="mat"><h2>${FLN[k]}</h2><button type="button" class="tz mth" data-act="map" data-k="${k}" aria-label="Open the ${FLN[k].toLowerCase()} map full screen"><svg class="fl" viewBox="-6 -6 ${MAPS[k].w+12} ${MAPS[k].h+12}" aria-hidden="true">${floor(k)}</svg><span>${line(LI.zoom,2.4)}Tap to zoom in</span></button></section>`;
@@ -657,7 +655,7 @@ addEventListener('popstate',()=>{const h=location.hash.slice(1);if(okV(h)!==V)sh
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(okV(h)!==V)show(h,{pop:1})});
 /* ---- painting and moving around ---- */
 let V='',MIN=0;const isDay=v=>v in LONG,grp=v=>isDay(v)||v.startsWith('e-')?'sched':v==='people'||v.startsWith('person-')?'people':v.startsWith('team')?'team':v==='guide'||INFO[v]&&v!=='program'?'guide':v==='maps'?'maps':'info';
-const okV=h=>h==='basics'||h==='camera'?'guide':h==='workflow'||h==='deadlines'?'rhythm':h==='room'?'handle':h==='hotel'?'info':h==='maps'?h:isDay(h)||h==='guide'||h==='people'||h==='team'||h==='team-type'||h==='info'||INFO[h]||h.startsWith('person-')&&PN[h.slice(7)]||h.startsWith('e-')&&blk(h.slice(2))?h:today();
+const okV=h=>h==='basics'||h==='camera'?'guide':h==='workflow'||h==='deadlines'?'rhythm':h==='room'?'handle':h==='cards'?'guide':h==='hotel'?'info':h==='maps'?h:isDay(h)||h==='guide'||h==='people'||h==='team'||h==='team-type'||h==='info'||INFO[h]||h.startsWith('person-')&&PN[h.slice(7)]||h.startsWith('e-')&&blk(h.slice(2))?h:today();
 const BAR=[['sched','Timeline',()=>today()],['people','Team',()=>'people'],['team','Gear',()=>'team'],['guide','Guide',()=>'guide'],['maps','Map',()=>'maps'],['info','Info',()=>'info']];
 $('bar').innerHTML=BAR.map(([k,l])=>`<button type="button" data-k="${k}">${line(LI[k==='maps'?'map':k])}${l}</button>`).join('');
 const paint=()=>{MIN=Math.floor(T()/6e4);const m=$('main'),a=document.activeElement,key=x=>x&&x.closest&&x.matches('button,select')?[x.id,x.dataset.go,x.dataset.act,x.dataset.k,x.className].join('|'):'',k=key(a),g=m.querySelector('.gt'),sx=g&&g.dataset.v===V?g.scrollLeft:-1;
