@@ -443,7 +443,7 @@ ${box('Which size to use','<p>These are suggested sizes until the production tea
 ${box('Set it up in Premiere Pro',steps([
 ['Make a new sequence','Go to File, New, Sequence, and open the Settings tab.'],
 ['Change Editing Mode to Custom','Now you can type your own frame size. Use the size for your screen from the list above.'],
-['Set the timebase','Match the team frame rate that Ken gives us.'],
+['Set the timebase','Choose 29.97 frames per second.'],
 ['Fill the frame','If a clip leaves empty strips, raise Scale in Effect Controls until it covers the frame, then move it so nobody\'s head is cut off.']]))}
 ${box('Export from Premiere Pro',steps([
 ['Open Export','Go to File, Export, Media.'],
@@ -530,8 +530,8 @@ const gsec=(h,t,rows,more='')=>`<section class="fs"><div class="fh"><div><h2>${h
 const hGuide=()=>({k:'ink',h:`${topRow()}<h1>Guide</h1><p class="w">How we work, step by step</p>`});
 const rFmt=()=>`<section class="fs" id="formats"><h2>Formatting standards</h2><p>Use these for every video</p>
 <div class="fmt">${[['Center screen','3840 × 1536','2.5:1, extra wide',75,30],['Side screens','1920 × 1080','16:9, normal',75,42],['Instagram Reels','1080 × 1920','9:16, tall',36,64]].map(([n,z,x,w,h])=>`<div><svg viewBox="0 0 80 68" aria-hidden="true"><rect x="${40-w/2}" y="${66-h}" width="${w}" height="${h}" rx="4"/></svg><b>${n}</b><span>${z}</span><small>${x}</small></div>`).join('')}</div>
-<dl class="fml"><div><dt>Camera folder</dt><dd><b>HC26_NAT</b>HC26 and your name</dd></div><div><dt>Finished file</dt><dd><b>HC26_Day2_P3_<wbr>Highlights</b>Day, plenary and title</dd></div><div><dt>File type</dt><dd><b>MP4, H.264</b></dd></div><div><dt>Frame rate</dt><dd><b>TBD</b>Ken will tell us</dd></div></dl>
-<p class="dit">The screen sizes and file type are our suggestions until the production team confirms theirs.</p>
+<dl class="fml"><div><dt>Camera folder</dt><dd><b>HC26_NAT</b>HC26 and your name</dd></div><div><dt>Finished file</dt><dd><b>HC26_Day2_P3_<wbr>Highlights</b>Day, plenary and title</dd></div><div><dt>File type</dt><dd><b>MP4, H.264</b></dd></div><div><dt>Frame rate</dt><dd><b>29.97 fps</b>Some cameras call it 30p. Use 59.94 (60p) only for slow motion</dd></div><div><dt>Shutter</dt><dd><b>1/60</b>Use 1/125 when you film at 59.94</dd></div><div><dt>Color</dt><dd><b>No log by default</b>Sony: S-Cinetone. Canon: Neutral or Standard</dd></div></dl>
+<p class="dit">The screen sizes, frame rate and file type are our plan until the production team confirms theirs.</p>
 <ol class="ls">${grow('names')}${grow('screens')}</ol></section>`;
 const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>Workflow</h2><p>From camera to plenary</p>${FLOW}</section>
 <div id="cardtable">${rTable()}</div>
@@ -664,7 +664,7 @@ add({name:'Workflow',li:'guide',where:'From camera to plenary, in Guide',go:()=>
 add({name:'Rules video script',li:'map',where:'Shots, lines and takes',go:()=>location.assign('script/')},'script desk shot list scenes lines director editor takes prompter spider-man peter');
 add({name:'Camera training',li:'team',where:'TBD, in Guide',go:()=>{show('guide');$('camera').scrollIntoView({block:'center'})}},'ken frame rate shutter iso log picture profile settings drills');
 add({name:'Media room layout',li:'map',where:'Cattle Barons, in Guide',go:()=>{show('guide');$('roomplan').scrollIntoView({block:'start'})}},'media room layout cattle barons dit table workstation tables chairs snacks tripods seats equipment gear');
-add({name:'Formatting standards',li:'screen',where:'Sizes, names and file type, in Guide',go:()=>{show('guide');$('formats').scrollIntoView({block:'start'})}},'format standards size resolution aspect ratio file name folder frame rate h264 mp4 reels center side screen export');
+add({name:'Formatting standards',li:'screen',where:'Sizes, names and file type, in Guide',go:()=>{show('guide');$('formats').scrollIntoView({block:'start'})}},'format standards log slog s-log s-cinetone color picture profile shutter size resolution aspect ratio file name folder frame rate h264 mp4 reels center side screen export');
 add({name:'DIT table',li:'card',where:'Where your SD card goes, in Guide',go:()=>{show('guide');$('cardtable').scrollIntoView({block:'start'})}},'card table digital imaging technician not backed up red green tape laptop min box ssd media room table layout');
 for(const k in INFO)add({name:INFO[k][0],li:INFO[k][4],where:INFO[k][3],go:()=>show(k)},INFO[k][2]);
 const toI=id=>()=>{show('info');$(id).scrollIntoView({block:'start'})};
