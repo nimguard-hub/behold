@@ -490,7 +490,7 @@ const rRhythm=()=>`<div class="inf"><section class="mat">${steps([
 ['Evening plenary','7:00 to 10:00 PM.'],
 ['Small group','10:00 to 11:30 PM. Min backs up cards.'],
 ['Before bed','Put your last card in the red NOT BACKED UP square, charge every battery, and sleep.']])+'<p class="dimp">These are the usual times for Tuesday and Wednesday. Check Timeline for the exact day.</p><p>Speak up early if you are stuck or running late, because we can fix it if we know. On a shoot, one person directs, so share your ideas between takes. Eat and sleep, and tell a leader if you have not.</p>'}</section></div>`;
-const rDead=()=>`<div class="inf"><p><b>4 hours before it plays:</b> the rough cut is ready to watch.</p><p><b>3 hours before:</b> a team lead has given notes.</p><p><b>1 hour before:</b> the final video is exported and with Ken or Min.</p></div>`;
+const rDead=()=>`<div class="inf"><p><b>4 hours before it plays:</b> the rough cut is ready to watch.</p><p><b>3 hours before:</b> a team lead has given notes.</p><p><b>1 hour before:</b> a team lead has said yes, and the final video is with Ken or Min.</p></div>`;
 const rTable=()=>`${box('The DIT table','<p class="dit">DIT: Digital Imaging Technician, the person who backs up our footage (Min).</p>'+TABLE)}`;
 const rPlan=()=>box('Media room layout','<p>Cattle Barons, ground level. Things may still move.</p><button type="button" class="tz" data-act="table" data-k="r" aria-label="Open the media room layout full screen to zoom in"><svg class="tbl" viewBox="0 0 736 474" aria-hidden="true">'+ROOMART+'</svg><span>Tap to zoom and see names</span></button>');
 const rCards=()=>`<div class="inf">${box('The five steps',steps([
@@ -525,22 +525,15 @@ screens:['Screens and export',rScreens,'stage screen aspect ratio 16:9 2.5:1 siz
 room:['Gear spots and labeling',rRoom,'label labels tape borrow gear table room basics rules','Where gear goes and how to mark it','tape']};
 const hInf=k=>({k:'ink',h:`${topRow(k==='program'?back('info','Info'):back('guide','Guide'))}<h1>${INFO[k][0]}</h1><p class="w">${INFO[k][3]}</p>`});
 const grow=k=>`<li><button type="button" class="rw" data-go="${k}">${tile('ses',line(LI[INFO[k][4]],2))}<div><h3>${INFO[k][0]}</h3><p>${INFO[k][3]}</p></div></button></li>`;
-const gsec=(h,t,rows,more='')=>`<section class="fs"><div class="fh"><div><h2>${h}</h2>${t?`<p>${t}</p>`:''}</div></div>${rows?`<ol class="ls">${rows}</ol>`:''}${more}</section>`;
 const hGuide=()=>({k:'ink',h:`${topRow()}<h1>Guide</h1><p class="w">How we work, step by step</p>`});
 const rFmt=()=>`<section class="fs" id="formats"><h2>Formatting standards</h2>
 <div class="fmt">${[['Center screen','3840 × 1536','2.5:1, extra wide',75,30],['Side screens','1920 × 1080','16:9, normal',75,42],['Instagram Reels','1080 × 1920','9:16, tall',36,64]].map(([n,z,x,w,h])=>`<div><svg viewBox="0 0 80 68" aria-hidden="true"><rect x="${40-w/2}" y="${66-h}" width="${w}" height="${h}" rx="4"/></svg><b>${n}</b><span>${z}</span><small>${x}</small></div>`).join('')}</div>
-<dl class="fml"><div><dt>Camera folder</dt><dd><b>HC26_NAT</b>HC26 and your name</dd></div><div><dt>Finished file</dt><dd><b>HC26_Day2_P3_<wbr>Highlights</b>Day, plenary and title</dd></div><div><dt>File type</dt><dd><b>MP4, H.264</b></dd></div><div><dt>Frame rate</dt><dd><b>29.97 fps</b>Slow motion: 59.94</dd></div><div><dt>Shutter</dt><dd><b>1/60</b>Slow motion: 1/125</dd></div><div><dt>Color</dt><dd><b>No log by default</b>Sony: S-Cinetone. Canon: Neutral or Standard</dd></div></dl>
-<ol class="ls">${grow('names')}${grow('screens')}</ol></section>`;
+<dl class="fml"><div><dt>Camera folder</dt><dd><b>HC26_NAT</b>HC26 and your name</dd></div><div><dt>Finished file</dt><dd><b>HC26_Day2_P3_<wbr>Highlights</b>Day, plenary and title</dd></div><div><dt>File type</dt><dd><b>MP4, H.264</b></dd></div><div><dt>Frame rate</dt><dd><b>29.97 fps</b>Slow motion: 59.94</dd></div><div><dt>Shutter</dt><dd><b>1/60</b>Slow motion: 1/125</dd></div><div><dt>Color</dt><dd><b>No log by default</b>Sony: S-Cinetone. Canon: Neutral or Standard</dd></div></dl></section>`;
 const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>Workflow</h2><p>From camera to plenary</p>${FLOW}</section>
 <div id="cardtable">${rTable()}</div>
 ${rFmt()}
 <div id="roomplan">${rPlan()}</div>
-<section class="fs" id="safety"><h2>Safety and handling</h2><ol class="ls">${grow('handle')}${grow('safe')}</ol></section>
-${gsec('Film','',`<li><a class="rw" href="script/">${tile('ses',line(LI.page,2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li><li class="cr" id="camera">${tile('ses',line(LI.team,2))}<div><h3>Camera training</h3><p><b>TBD.</b> We will add this from the recording</p></div></li>`)}
-${gsec('Archive','',grow('cards'))}
-${gsec('Cut','',grow('deadlines'))}
-${gsec('Export','A team lead says yes before you export.','')}
-<section class="fs"><h2>Every day</h2><ol class="ls">${grow('rhythm')}${grow('room')}</ol></section></div>`;
+<section class="fs" id="more"><h2>More guides</h2><ol class="ls">${['cards','names','screens','deadlines','rhythm','room','handle','safe'].map(grow).join('')}<li><a class="rw" href="script/">${tile('ses',line(LI.page,2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li><li class="cr" id="camera">${tile('ses',line(LI.team,2))}<div><h3>Camera training</h3><p><b>TBD.</b> We will add this from the recording</p></div></li></ol></section></div>`;
 /* ---- map ---- */
 const hMap=()=>({k:'ink',h:`${topRow()}<h1>Hotel map</h1><p class="w">Tap a map to zoom in and see the room names</p>`});
 const mth=k=>`<section class="mat"><h2>${FLN[k]}</h2><button type="button" class="tz mth" data-act="map" data-k="${k}" aria-label="Open the ${FLN[k].toLowerCase()} map full screen"><svg class="fl" viewBox="-6 -6 ${MAPS[k].w+12} ${MAPS[k].h+12}" aria-hidden="true">${floor(k)}</svg><span>${line(LI.zoom,2.4)}Tap to zoom in</span></button></section>`;
