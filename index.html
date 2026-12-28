@@ -534,12 +534,12 @@ const rFmt=()=>`<section class="fs" id="formats"><h2>Formatting standards</h2>
 const rGuide=()=>`<div class="inf gd"><section class="fs" id="flow"><h2>Workflow</h2><p>From camera to plenary</p>${FLOW}</section>
 <div id="cardtable">${rTable()}</div>
 ${rFmt()}
+<div id="roomplan">${rPlan()}</div>
 <section class="fs" id="safety"><h2>Safety and handling</h2><ol class="ls">${grow('handle')}${grow('safe')}</ol></section>
 ${gsec('Film','',`<li><a class="rw" href="script/">${tile('ses',line(LI.page,2))}<div><h3>Rules video script</h3><p>Shots, lines and takes</p></div></a></li><li class="cr" id="camera">${tile('ses',line(LI.team,2))}<div><h3>Camera training</h3><p><b>TBD.</b> We will add this from the recording</p></div></li>`)}
 ${gsec('Archive','',grow('cards'))}
 ${gsec('Cut','',grow('deadlines'))}
 ${gsec('Export','A team lead says yes before you export.','')}
-<div id="roomplan">${rPlan()}</div>
 <section class="fs"><h2>Every day</h2><ol class="ls">${grow('rhythm')}${grow('room')}</ol></section></div>`;
 /* ---- map ---- */
 const hMap=()=>({k:'ink',h:`${topRow()}<h1>Hotel map</h1><p class="w">Tap a map to zoom in and see the room names</p>`});
