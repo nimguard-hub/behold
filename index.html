@@ -71,8 +71,8 @@ li:not(:last-child)>.ev>.cap::after{content:"";position:absolute;left:25px;top:c
 .tx{padding-top:3px;min-width:0}.tx small{display:block;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}.tx b{display:block;font-weight:650;font-size:19px;line-height:1.3;letter-spacing:-.01em}.free .tx b{font-weight:500;color:var(--ink2)}
 .jl{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:650;color:var(--t,var(--c))}.jl span{font-weight:500;white-space:nowrap}.jl.no{color:var(--mute);font-weight:500}
 @media (prefers-color-scheme:dark){.jl{color:var(--t,color-mix(in srgb,var(--c) 52%,#fff))}.jl.no{color:var(--mute)}}
-@media (hover:hover){.ev:hover b,.rw:hover h3,.nm:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
-.ev:active,.rw:active{opacity:.7}
+@media (hover:hover){.ev:not(.still):hover b,.rw:hover h3,.nm:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
+.ev:not(.still):active,.rw:active{opacity:.7}
 .foot{color:var(--mute);font-size:15px;margin-top:22px;max-width:62ch}.tb{font-weight:650;min-height:44px;color:var(--pic);font-size:16px}@media (prefers-color-scheme:dark){.tb{color:#79bdf0}}
 
 /* rows: people, crew, info, search */
@@ -242,7 +242,7 @@ const BLK=[
 ['m1',28,11,15.5,'Pre-conference','The media team has lunch and play time in this slot.',{on:1}],
 ['m2',28,15.5,19,'Registration','The media team films content, edits and takes pictures. The public website opens the line at 3:00 PM.',{on:1}],
 ['m3',28,19,22+35/60,'Plenary 1','Christ as Savior',{on:1,p:1}],
-['m5',28,23,24,'Staff meeting','',{quiet:1,open:1}],
+['m5',28,23,24,'Staff meeting','',{quiet:1,open:1,still:1}],
 ['t1',29,8,9,'Breakfast and small group','',{on:1}],
 ['t2',29,9,10.5,'Plenary 2','',{on:1,p:2}],
 ['t3',29,10.5,12,'Elective seminars 1','',{on:1}],
@@ -368,11 +368,11 @@ const FK=['film','pic','shout','ig','vid'];
 const shoot=b=>{const o={};for(const[j]of jobsOf(b)){const k=kind(j),n=k==='film'?(j==='Filming'?b.title:'Rules video'):k==='pic'?(/^Photos/.test(j)?'Photos':''):k==='shout'?(/ad$/.test(j)?j:'Shoutouts'):k==='ig'?(/^Plenary clips/.test(j)?'Plenary clips':''):k==='vid'?j.replace('?',''):'';if(n&&!(o[k]=o[k]||[]).includes(n))o[k].push(n)}return o};
 const fKey=ks=>ks.length?`<div class="fkey"><b>Being filmed</b>${ks.map(k=>`<span><i class="k-${k}"></i>${KN[k]}</span>`).join('')}</div>`:'';
 const evs=(L,p)=>{const SH=p?[]:L.map(shoot),ks=FK.filter(k=>SH.some(o=>o[k]));return `${fKey(ks)}<ol${ks.length?` class="fbl" style="--ln:${ks.length}"`:''}>${L.map((b,i)=>{const me=p||ME,j=me?job(me,b):'',n=me?0:crewN(b),of=x=>{const y=me?job(me,x):'';return y?kind(y):!me&&!x.quiet&&bi(x)!=='free'?'ses':'free'},k=of(b),on=isOn(b),h=k==='free'?52:Math.min(260,Math.max(66,Math.round((b.e-b.s)*50))),nb=L[i+1],pr=on?(T()-abs(b.d,b.s))/(abs(b.d,b.e)-abs(b.d,b.s))*100:0;
-return `<li class="${on?'now ':''}${isPast(b)?'past ':''}${k==='free'?'free':''}"><button type="button" class="ev" data-go="e-${b.id}"><span class="cap k-${k}" style="height:${h}px;--p:${pr.toFixed(1)}%;--b:var(--${nb?of(nb):k})">${gl(j?kind(j):bi(b))}</span><span class="tx"><small>${vtime(b)}</small><b>${esc(b.title)}</b>${j?`<span class="jl k-${kind(j)}">${esc(j)}${on&&!b.open?`<span>${hm(abs(b.d,b.e)-T()).replace(/ minutes?/,' min')} left</span>`:''}</span>`:n?`<span class="jl no">${ppl(n)}</span>`:on?`<span class="jl no">Happening now</span>`:''}</span>${ks.length?`<span class="fbs" style="--p:${pr.toFixed(1)}%">${ks.map((k,x)=>SH[i][k]?`<span class="fb k-${k}" style="grid-column:${x+1};min-height:${h}px">${gl(k)}<em>${SH[i][k].map(n=>`<span>${esc(n)}</span>`).join('')}</em></span>`:'').join('')}</span>`:''}</button></li>`}).join('')}</ol>`};
+return `<li class="${on?'now ':''}${isPast(b)?'past ':''}${k==='free'?'free':''}"><${b.still?'div class="ev still"':`button type="button" class="ev" data-go="e-${b.id}"`}><span class="cap k-${k}" style="height:${h}px;--p:${pr.toFixed(1)}%;--b:var(--${nb?of(nb):k})">${gl(j?kind(j):bi(b))}</span><span class="tx"><small>${vtime(b)}</small><b>${esc(b.title)}</b>${j?`<span class="jl k-${kind(j)}">${esc(j)}${on&&!b.open?`<span>${hm(abs(b.d,b.e)-T()).replace(/ minutes?/,' min')} left</span>`:''}</span>`:n?`<span class="jl no">${ppl(n)}</span>`:on?`<span class="jl no">Happening now</span>`:''}</span>${ks.length?`<span class="fbs" style="--p:${pr.toFixed(1)}%">${ks.map((k,x)=>SH[i][k]?`<span class="fb k-${k}" style="grid-column:${x+1};min-height:${h}px">${gl(k)}<em>${SH[i][k].map(n=>`<span>${esc(n)}</span>`).join('')}</em></span>`:'').join('')}</span>`:''}</${b.still?'div':'button'}></li>`}).join('')}</ol>`};
 let hi='';
 const segs=(p,d)=>{const L=[];for(const b of ALL.filter(b=>b.d===d&&!b.quiet)){const j=job(p,b),q=L[L.length-1];if(!j)continue;if(q&&q.j===j&&Math.abs(q.e-b.s)<.01){q.e=b.e}else L.push({j,s:b.s,e:b.e,b:b.id})}return L};
 const chart=d=>{const B=ALL.filter(b=>b.d===d),S=Math.floor(B[0].s),E=Math.ceil(Math.max(...B.map(b=>b.e))),t=T(),nowH=(t-abs(d,0))/36e5,lanes=[];
-const pr=B.map(b=>{let l=lanes.findIndex(e=>e<=b.s+.01);if(l<0)l=lanes.length;lanes[l]=b.e;return `<button type="button" class="gp" style="--s:${b.s-S};--l:${b.e-b.s};--n:${l}" data-go="e-${b.id}" aria-label="${esc(b.title)}, ${vtime(b)}"><span>${esc(b.title)}</span></button>`}).join('');
+const pr=B.map(b=>{let l=lanes.findIndex(e=>e<=b.s+.01);if(l<0)l=lanes.length;lanes[l]=b.e;return `<${b.still?'div':`button type="button" data-go="e-${b.id}"`} class="gp" style="--s:${b.s-S};--l:${b.e-b.s};--n:${l}" aria-label="${esc(b.title)}, ${vtime(b)}"><span>${esc(b.title)}</span></${b.still?'div':'button'}>`}).join('');
 const rows=PPL.map(p=>p[0]).sort((a,b)=>(b===ME)-(a===ME)).map(p=>[p,segs(p,d)]).filter(([p,s])=>p!=='phil'||s.length),ks=new Set(rows.flatMap(r=>r[1].map(x=>kind(x.j))));if(!ks.has(hi))hi='';
 return `<div class="lgd" role="group" aria-label="Job colors. Tap one to pick it out">${KO.filter(k=>ks.has(k)).map(k=>`<button type="button" data-act="hi" data-k="${k}" aria-pressed="${hi===k}"><i class="k-${k}"></i>${KN[k]}</button>`).join('')}</div>
 <div class="zb" role="group" aria-label="Zoom the chart"><button type="button" data-act="zg" data-k="out" aria-label="Zoom out">${line(LI.minus,2.2)}</button><button type="button" data-act="zg" data-k="in" aria-label="Zoom in">${line(LI.plus,2.2)}</button><button type="button" data-act="zg" data-k="fit">Whole day</button></div>
@@ -634,7 +634,7 @@ addEventListener('popstate',()=>{const h=location.hash.slice(1);if(okV(h)!==V)sh
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(okV(h)!==V)show(h,{pop:1})});
 /* ---- painting and moving around ---- */
 let V='',MIN=0;const isDay=v=>v in LONG,grp=v=>isDay(v)||v.startsWith('e-')?'sched':v==='people'||v.startsWith('person-')?'people':v.startsWith('team')?'team':v==='guide'||INFO[v]&&v!=='program'?'guide':v==='maps'?'maps':'info';
-const okV=h=>h==='basics'||h==='camera'?'guide':/^(workflow|deadlines|rhythm)$/.test(h)?'guide':h==='room'||h==='handle'?'safe':/^(premiere|davinci|capcut|screens)$/.test(h)?'editing':h==='cards'?'guide':h==='hotel'?'info':h==='maps'?h:isDay(h)||h==='guide'||h==='people'||h==='team'||h==='team-type'||h==='info'||INFO[h]||h.startsWith('person-')&&PN[h.slice(7)]||h.startsWith('e-')&&blk(h.slice(2))?h:today();
+const okV=h=>h==='basics'||h==='camera'?'guide':/^(workflow|deadlines|rhythm)$/.test(h)?'guide':h==='room'||h==='handle'?'safe':/^(premiere|davinci|capcut|screens)$/.test(h)?'editing':h==='cards'?'guide':h==='hotel'?'info':h==='maps'?h:isDay(h)||h==='guide'||h==='people'||h==='team'||h==='team-type'||h==='info'||INFO[h]||h.startsWith('person-')&&PN[h.slice(7)]||h.startsWith('e-')&&blk(h.slice(2))?(blk(h.slice(2)).still?dayN(blk(h.slice(2)).d)[0]:h):today();
 const BAR=[['sched','Timeline',()=>today()],['people','Team',()=>'people'],['team','Gear',()=>'team'],['guide','Guide',()=>'guide'],['maps','Map',()=>'maps'],['info','Info',()=>'info']];
 $('bar').innerHTML=BAR.map(([k,l])=>`<button type="button" data-k="${k}">${line(LI[k==='maps'?'map':k])}${l}</button>`).join('');
 const paint=()=>{MIN=Math.floor(T()/6e4);const m=$('main'),a=document.activeElement,key=x=>x&&x.closest&&x.matches('button,select')?[x.id,x.dataset.go,x.dataset.act,x.dataset.k,x.className].join('|'):'',k=key(a),g=m.querySelector('.gt'),sx=g&&g.dataset.v===V?g.scrollLeft:-1;
@@ -665,7 +665,7 @@ let LD=today();setInterval(()=>{if(document.hidden||PINCH||$('md').open||$('sd')
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V&&!$('md').open&&!$('sd').open)paint()});
 
 /* ---- search ---- */
-ALL.forEach(b=>add({name:b.title,ic:bi(b),kd:'ses',where:`${LONG[dayN(b.d)[0]]}, ${vtime(b)}`,note:b.sub,go:()=>show('e-'+b.id)},SUBD[b.d]));
+ALL.forEach(b=>add({name:b.title,ic:bi(b),kd:'ses',where:`${LONG[dayN(b.d)[0]]}, ${vtime(b)}`,note:b.sub,go:()=>show(b.still?dayN(b.d)[0]:'e-'+b.id)},SUBD[b.d]));
 PPL.forEach(([id,n,full,role,jobs])=>add({name:n,ic:ROLE[id]?.[0]||'oth',kd:ROLE[id]?.[0]||'oth',where:jobs?role+'. '+jobs:role,go:()=>show('person-'+id)},full+' '+[...new Set(ALL.map(b=>job(id,b)))].join(' ')+({min:' sd card cards backup dit content workflow training',rony:' head of the media team leader',ken:' runner camera training final cuts'}[id]||'')));
 add({name:'Workflow',li:'guide',where:'From camera to plenary, in Guide',go:()=>{show('guide');$('flow').scrollIntoView({block:'start'})}},'how we work guide steps film copy edit ken min production archive plenary ssd');
 add({name:'Rules video script',li:'map',where:'Shots, lines and takes',go:()=>location.assign('script/')},'script desk shot list scenes lines director editor takes prompter spider-man peter');
