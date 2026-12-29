@@ -214,7 +214,7 @@ const TEAM=[
 ['Jonah','',[['Sony A7 IV','camera',CAM],['Tamron 28-75mm f/2.8','lens',LEN],['DJI wireless mics','mic',AUD],HP,SD,LT]],
 ['Evan','',[['GoPro Hero 12','goultra',CAM],['Sennheiser MKE condenser mic','shotgun',AUD],['Zoom H4 recorder','recorder',AUD],HP,SD,LT]],
 ['Ethan Man','',[['Insta360 camera','insta',CAM,'With a stick and a tripod'],HP,SD,LT]],
-['Jeremiah','',[HP,['Light wand','led',LIT],['Spotlight','flashgun',LIT],['Reflector','screen',LIT,'The sheet says "Reflection"'],LT]],
+['Jeremiah','',[HP,['Light wand','led',LIT],['Spotlight','flashgun',LIT],['Reflector','screen',LIT],LT]],
 ['Grace Han','',[['DJI wireless mics','mic',AUD],HP,LT]],
 ['Priscilla','',[['Gen 2 Meta glasses','glasses',CAM],HP,LT]],
 ['Yubin','',[HP,LT]],
@@ -228,16 +228,16 @@ const FILMJOBS={nathan:'Leads the rules video',isaac:'Acting: Peter',coco:'Actin
 /* [id, day, start, end, title, extra line, {options}]. quiet = no crew list. on = on the staff chart. p = plenary number. */
 const BLK=[
 ['r1',26,13,16,'Everyone arrives','',{quiet:1}],
-['r2',26,16,18,'Orientation and training','The sheet lists orientation, then camera training, then workflow. It does not say when each one starts.',{jobs:{rony:'Orientation',ken:'Camera training',min:'Workflow best practices'}}],
+['r2',26,16,18,'Orientation and training','',{jobs:{rony:'Orientation',ken:'Camera training',min:'Workflow best practices'}}],
 ['r3',26,18,19.5,'Dinner','',{quiet:1}],
-['r4',26,19.5,24,'Film the rules video','The sheet has filming until about midnight.',{jobs:FILMJOBS}],
+['r4',26,19.5,24,'Film the rules video','',{jobs:FILMJOBS}],
 ['s1',27,9,10,'Breakfast, devo and church','',{jobs:{rony:'Leads devo'}}],
 ['s2',27,10,12,'Film the rules video','',{jobs:FILMJOBS}],
 ['s3',27,12,13,'Lunch','',{quiet:1}],
 ['s4',27,13,18,'Film the rules video','',{jobs:FILMJOBS}],
 ['s5',27,18,19.5,'Dinner','',{quiet:1}],
-['s6',27,19.5,24,'Film the rules video','The sheet has filming until about midnight. It overlaps the staff meeting.',{jobs:FILMJOBS}],
-['s7',27,21,23.5,'Staff meeting','Same time as filming. The sheet does not say who goes to which.',{quiet:1}],
+['s6',27,19.5,24,'Film the rules video','',{jobs:FILMJOBS}],
+['s7',27,21,23.5,'Staff meeting','',{quiet:1}],
 ['d0',28,10,11,'Media team devo','',{jobs:{min:'Leads devo'}}],
 ['m1',28,11,15.5,'Pre-conference','The media team has lunch and play time in this slot.',{on:1}],
 ['m2',28,15.5,19,'Registration','The media team films content, edits and takes pictures. The public website opens the line at 3:00 PM.',{on:1}],
@@ -248,22 +248,24 @@ const BLK=[
 ['t3',29,10.5,12,'Elective seminars 1','',{on:1}],
 ['t4',29,12,13.5,'Lunch','',{on:1}],
 ['t5',29,13.5,15,'Elective seminars 2','',{on:1}],
-['t6',29,15,17.5,'Regional competitions','Called “Soon activity” on the staff chart.',{on:1}],
+['t6',29,15,17.5,'Regional competitions','',{on:1}],
 ['t7',29,17.5,19,'Dinner','',{on:1}],
 ['t8',29,19,22,'Plenary 3','Christ as Lord',{on:1,p:3}],
 ['t9',29,22,23.5,'Small group','',{on:1}],
+['t10',29,23,24,'Staff meeting','',{quiet:1,open:1,still:1}],
 ['w1',30,8,9,'Breakfast and small group','',{on:1}],
 ['w2',30,9,11,'Plenary 4','',{on:1,p:4}],
-['w3',30,11,12.5,'LTC','Called “Envision (LTC)” on the staff chart.',{on:1}],
+['w3',30,11,12.5,'LTC','',{on:1}],
 ['w4',30,12.5,14,'Lunch','',{on:1}],
-['w5',30,14,17.5,'Missions fair','Called “Mission Festival” on the staff chart.',{on:1}],
+['w5',30,14,17.5,'Missions fair','',{on:1}],
 ['w6',30,17.5,19,'Dinner','',{on:1}],
 ['w7',30,19,22,'Plenary 5','Ambassadors for Christ',{on:1,p:5}],
 ['w8',30,22,23.5,'Small group','',{on:1}],
+['w9',30,23,24,'Staff meeting','',{quiet:1,open:1,still:1}],
 ['h1',31,8,9.5,'Breakfast and small group','',{on:1}],
 ['h2',31,9.5,11,'Campus time','',{on:1}],
 ['h3',31,11,12,'Pack up and check out','Out of the room by 12:00 PM.',{quiet:1}],
-['h4',31,12,15,'Goodbye','No end time on the sheet.',{quiet:1,open:1}],
+['h4',31,12,15,'Goodbye','',{quiet:1,open:1}],
 ];
 /* Who is on what, one entry per block on the staff chart */
 const JOBS={
@@ -343,7 +345,6 @@ const tile=(k,g)=>`<i class="ti k-${k}">${g||gl(k)}</i>`,seg=(l,on,act)=>`<div c
 const bi=b=>/Breakfast|Lunch|Dinner/.test(b.title)?'free':/Plenary/.test(b.title)?'mic':'ppl';
 const jobsOf=b=>{const g=new Map();for(const p of PPL){const j=job(p[0],b);if(j){if(!g.has(j))g.set(j,[]);g.get(j).push(p[0])}}return[...g].sort((a,c)=>KO.indexOf(kind(a[0]))-KO.indexOf(kind(c[0])))};
 const crewN=b=>jobsOf(b).filter(x=>kind(x[0])!=='off').reduce((n,x)=>n+x[1].length,0),ppl=n=>`${n} ${n===1?'person':'people'}`;
-const SRC='From the team sheet as it was on Dec 25. If something looks different, go by the team sheet. All times are Dallas time.';
 
 /* ---- top ---- */
 // Lettering drawn from the font Computer Says No by Christian Munk (CC BY-SA 3.0), from the official kit
@@ -379,12 +380,11 @@ return `<div class="lgd" role="group" aria-label="Job colors. Tap one to pick it
 <div class="gt" style="--n:${E-S}" tabindex="0" role="region" aria-label="Who is on what, ${LONG[dayN(d)[0]]}"><div class="gi"><div class="gr h"><div class="gn"></div><div class="tk">${Array.from({length:E-S},(_,i)=>`<span class="hr2" style="--s:${i}">${clk(S+i).replace(':00','')}</span>`).join('')}</div></div>
 <div class="gr" style="height:${lanes.length*48}px"><div class="gn">Program</div><div class="tk">${pr}</div></div>
 ${rows.map(([p,s])=>`<div class="gr${p===ME?' you':''}"><button type="button" class="gn" data-go="person-${p}">${esc(pn1(p))}</button><div class="tk">${s.map(g=>`<button type="button" class="gb k-${kind(g.j)}${abs(d,g.e)<=t?' past':''}${hi&&kind(g.j)!==hi?' dim':''}" style="--s:${g.s-S};--l:${g.e-g.s}" data-go="e-${g.b}" aria-label="${esc(pn1(p))}, ${span(g.s,g.e)}: ${esc(g.j)}" title="${esc(g.j)}, ${span(g.s,g.e)}"><span>${esc(g.j)}</span></button>`).join('')}</div></div>`).join('')}
-${nowH>=S&&nowH<=E?`<i class="nl" style="--s:${(nowH-S).toFixed(3)}"></i>`:''}</div></div><p class="foot">An empty space means the sheet lists nothing for that person then.</p>`};
+${nowH>=S&&nowH<=E?`<i class="nl" style="--s:${(nowH-S).toFixed(3)}"></i>`:''}</div></div>`};
 const rDay=h=>{const d=DAYS.find(x=>x[0]===h)[1];
 return `<nav class="wk" aria-label="Days">${DAYS.map(([k,n,s])=>`<button type="button" data-go="${k}"${k===h?' aria-current="date"':''} aria-label="${LONG[k]}, December ${n}">${s}<b>${n}</b><i>${ME?[...new Set(segs(ME,n).map(g=>kind(g.j)))].slice(0,3).map(k=>`<u class="k-${k}"></u>`).join(''):''}</i></button>`).join('')}</nav>
 <div class="dh"><h2>${LONG[h]}<small>${SUBD[d]}</small></h2>${seg([['day',ME?'My day':'Day'],['all','Everyone']],MODE,'mode')}</div>
-<div class="two"><div class="tl"${MODE==='day'?'':' style="display:none"'}>${evs(ALL.filter(b=>b.d===d))}</div><div class="ch"${MODE==='all'?'':' style="display:none"'}>${chart(d)}</div></div>
-<p class="foot">${d<28?'The sheet only names a few jobs on the retreat days. ':''}${SRC}</p>${!demo&&T()<abs(26,13)?'<button type="button" class="tb" data-act="demo">See how it looks live</button>':''}`};
+<div class="two"><div class="tl"${MODE==='day'?'':' style="display:none"'}>${evs(ALL.filter(b=>b.d===d))}</div><div class="ch"${MODE==='all'?'':' style="display:none"'}>${chart(d)}</div></div>${!demo&&T()<abs(26,13)?'<button type="button" class="tb" data-act="demo">See how it looks live</button>':''}`};
 
 /* Zoom for the Everyone chart: --h is how wide one hour is. ZH 0 = the normal size, ZF = whole day on screen. */
 let ZH=0,ZF=false,PINCH=0,zraf=0;
@@ -406,9 +406,9 @@ addEventListener('resize',()=>{const g=gBox();if(g&&g.clientWidth&&(ZF||ZH))gSet
 
 /* ---- one event ---- */
 const hEv=b=>{const j=ME?job(ME,b):'';return{k:j?kind(j):'ink',h:`${topRow(back(dayN(b.d)[0],LONG[dayN(b.d)[0]]))}<h1>${esc(b.title)}</h1><p class="w">${vtime(b)}${isOn(b)&&!b.open?`, ${hm(abs(b.d,b.e)-T())} left`:''}${b.p?'<br>Enterprise Ballroom':''}</p>`}};
-const rEv=b=>{const g=jobsOf(b),mine=ME&&job(ME,b),w=mine?g.find(x=>x[1].includes(ME))[1].filter(p=>p!==ME).map(pn1):[],none=b.quiet?[]:PPL.filter(p=>p[0]!=='phil'&&!job(p[0],b)).map(p=>p[1]);
+const rEv=b=>{const g=jobsOf(b),mine=ME&&job(ME,b),w=mine?g.find(x=>x[1].includes(ME))[1].filter(p=>p!==ME).map(pn1):[];
 return `${b.sub?`<p class="lead">${esc(b.sub)}</p>`:''}${b.p?`<ol class="ls"><li><button type="button" class="rw" data-act="map" data-k="g" data-r="${roomI('Enterprise Ballroom')}"><i class="ti mor mbl">${line(LI.pin,2)}</i><div><h3>Enterprise Ballroom, 1 to 4</h3><p>Ground level. Tap to see it on the map</p></div></button></li></ol>`:''}${RUN[b.p]?`<h2 class="s">Run sheet</h2>${runL(b.p)}`:''}${mine?`<h2 class="s">Your job: ${esc(mine)}${w.length?`, with ${esc(list(w))}`:''}</h2>`:''}${/rules video/i.test(b.title)?'<a class="tb" href="script/">Open the script and shot list</a>':''}
-${g.length?`<ol class="ls nb">${g.map(([j,ps])=>`<li class="cr">${tile(kind(j))}<div><h3>${ps.map((p,i)=>`${i?i===ps.length-1?' and ':', ':''}<button type="button" class="nm" data-go="person-${p}">${esc(pn1(p))}</button>`).join('')}</h3><p>${esc(j)}</p></div></li>`).join('')}</ol>`:'<p class="lead">The team sheet lists no jobs for this time.</p>'}${none.length&&g.length?`<p class="foot">Nothing listed for ${esc(list(none))}.</p>`:''}`};
+${g.length?`<ol class="ls nb">${g.map(([j,ps])=>`<li class="cr">${tile(kind(j))}<div><h3>${ps.map((p,i)=>`${i?i===ps.length-1?' and ':', ':''}<button type="button" class="nm" data-go="person-${p}">${esc(pn1(p))}</button>`).join('')}</h3><p>${esc(j)}</p></div></li>`).join('')}</ol>`:'<p class="lead">No jobs yet.</p>'}`};
 
 /* ---- people ---- */
 const nowJob=p=>{const b=ALL.filter(isOn).find(b=>works(job(p,b)));return b?job(p,b):''};
@@ -418,10 +418,10 @@ const ATT=p=>p[0]==='phil',does=p=>p[4]||p[3],STAFF=p=>/staff$/i.test(p[3]),croo
 const prow=(p,k,t)=>`<li><button type="button" class="rw" data-go="person-${p[0]}">${STAFF(p)&&t===does(p)?stile(p):tile(k)}<div><h3>${esc(p[1])}${p[0]===ME?' (you)':''}${STAFF(p)?`<span class="stf">${t===does(p)?'':crook(p)}${esc(p[3])}</span>`:''}</h3><p>${esc(t)}</p></div></button></li>`;
 const hPpl=()=>{const n=PPL.filter(p=>nowJob(p[0])).length,b=ALL.filter(isOn).find(b=>!b.quiet&&crewN(b));return{k:'ink',h:`${topRow()}<h1>${n?`${ppl(n)} on now`:'Team'}</h1><p class="w">${n?`${esc(b.title)}, until ${clk(b.e)}`:`${PPL.filter(p=>!ATT(p)).length} on the media team`}</p>`}};
 const rPpl=()=>{const on=PPL.filter(p=>nowJob(p[0])).sort((a,b)=>KO.indexOf(kind(nowJob(a[0])))-KO.indexOf(kind(nowJob(b[0])))),off=PPL.filter(p=>!nowJob(p[0])&&!ATT(p)),att=PPL.filter(p=>!nowJob(p[0])&&ATT(p)),row=p=>prow(p,ROLE[p[0]]?.[0]||'oth',does(p));
-return `${on.length?`<ol class="ls nb">${on.map(p=>prow(p,kind(nowJob(p[0])),nowJob(p[0]))).join('')}</ol><h2 class="s">Not on right now</h2>`:''}<ol class="ls nb">${off.map(row).join('')}</ol>${att.length?`<h2 class="s">Attached to the team</h2><ol class="ls nb">${att.map(row).join('')}</ol>`:''}<p class="foot">${SRC}</p>`};
+return `${on.length?`<ol class="ls nb">${on.map(p=>prow(p,kind(nowJob(p[0])),nowJob(p[0]))).join('')}</ol><h2 class="s">Not on right now</h2>`:''}<ol class="ls nb">${off.map(row).join('')}</ol>${att.length?`<h2 class="s">Attached to the team</h2><ol class="ls nb">${att.map(row).join('')}</ol>`:''}`};
 const hPer=id=>{const p=PN[id],j=nowJob(id);return{k:ROLE[id]?.find(k=>k!=='lead')||'ink',h:`${topRow(back('people','Team'))}<h1>${esc(p[1])}</h1><p class="w">${STAFF(p)?`<span class="stf">${crook(p)}${esc(p[3])}</span><br>${esc(does(p))}${ATT(p)?'<br>Attached to the team':''}`:esc(p[3])}${j?`<br>Now: ${esc(j)}`:''}</p>`}};
 const rPer=id=>{const gi=TEAM.findIndex(x=>x[0]===PN[id][2]&&x[2].length),W=DAYS.map(([k,d])=>[k,d,ALL.filter(b=>b.d===d&&job(id,b))]).filter(x=>x[2].length);
-return `${W.map(([k,d,L])=>`<div class="dh pp"><h2>${LONG[k]}<small>${SUBD[d]}</small></h2></div><div class="tl">${evs(L,id)}</div>`).join('')||'<p class="lead">The staff chart lists no shifts under this name.</p>'}${gi>=0?`<button type="button" class="tb" data-act="gear" data-k="${gi}">See their gear</button>`:''}<p class="foot">${SRC}</p>`};
+return `${W.map(([k,d,L])=>`<div class="dh pp"><h2>${LONG[k]}<small>${SUBD[d]}</small></h2></div><div class="tl">${evs(L,id)}</div>`).join('')||'<p class="lead">No jobs yet.</p>'}${gi>=0?`<button type="button" class="tb" data-act="gear" data-k="${gi}">See their gear</button>`:''}`};
 
 /* ---- gear ---- */
 const gcell=(x,id,own)=>`<li${id?` id="${id}"`:''}><div class="pic">${svg(x[1],x[0])}${x[4]?`<em>×${x[4]}</em>`:''}</div><b>${esc(x[0])}</b>${own||x[3]?`<small>${esc([own,x[3]].filter(Boolean).join('. '))}</small>`:''}</li>`;
@@ -557,8 +557,8 @@ const rMap=()=>`<div class="inf"><ol class="ls mrm"><li><button type="button" cl
 /* ---- info: conference and hotel ---- */
 // The Program tab of the Media News 2026 sheet (Dec 25 copy). Each row there is 30 minutes.
 const PROG=[['Monday, December 28',[['11:00 AM - 3:30 PM','Pre-Conference'],['3:30 - 7:00 PM','Registration'],['7:00 - 10:35 PM','Plenary I','Christ as Savior'],['11:00 PM','Staff Meeting']]],
-['Tuesday, December 29',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 10:30 AM','Plenary II'],['10:30 AM - 12:00 PM','Elective Seminars I'],['12:00 - 1:30 PM','Lunch'],['1:30 - 3:00 PM','Elective Seminars II'],['3:00 - 5:30 PM','Regional Competitions'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary III','Christ as Lord'],['10:00 - 11:30 PM','Small Group']]],
-['Wednesday, December 30',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 11:00 AM','Plenary IV'],['11:00 AM - 12:30 PM','LTC'],['12:30 - 2:00 PM','Lunch'],['2:00 - 5:30 PM','Missions Fair'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary V','Ambassadors for Christ'],['10:00 - 11:30 PM','Small Group']]],
+['Tuesday, December 29',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 10:30 AM','Plenary II'],['10:30 AM - 12:00 PM','Elective Seminars I'],['12:00 - 1:30 PM','Lunch'],['1:30 - 3:00 PM','Elective Seminars II'],['3:00 - 5:30 PM','Regional Competitions'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary III','Christ as Lord'],['10:00 - 11:30 PM','Small Group'],['11:00 PM','Staff Meeting']]],
+['Wednesday, December 30',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 11:00 AM','Plenary IV'],['11:00 AM - 12:30 PM','LTC'],['12:30 - 2:00 PM','Lunch'],['2:00 - 5:30 PM','Missions Fair'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary V','Ambassadors for Christ'],['10:00 - 11:30 PM','Small Group'],['11:00 PM','Staff Meeting']]],
 ['Thursday, December 31',[['8:00 - 9:30 AM','Breakfast'],['9:30 - 11:00 AM','Campus Breakout Time','Travel Day'],['11:00 AM - 12:00 PM','Pack-up & Check-Out by 12pm'],['12:00 PM','Goodbye']]]];
 const CLINK=[['Website','highercallingconference.org','https://highercallingconference.org/'],['Instagram','@highercallingconf','https://www.instagram.com/highercallingconf/']];
 const hInfo=()=>({k:'ink',h:`${topRow()}<h1>Info</h1><p class="w">Wi-Fi, breakfast, the conference and hotel</p>`});
