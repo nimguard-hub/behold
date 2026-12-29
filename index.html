@@ -554,7 +554,7 @@ ${rFmt()}
 ['Keep your area clean and your equipment organized.',''],
 ['Throw out trash right away.',''],
 ['Tape down trip hazards with gaffer tape.',''],
-['Every night at midnight, throw out trash and reset your workstation.','']]))}</div>
+['Ending your day? Do not leave until you reset your workstation and throw out the trash around you.','']]))}</div>
 <section class="fs" id="more"><h2>How to</h2><ol class="ls">${['names','editing','safe'].map(grow).join('')}</ol></section></div>`;
 /* ---- map ---- */
 const hMap=()=>({k:'ink',h:`${topRow()}<h1>Hotel map</h1><p class="w">Tap a map to zoom in and see the room names</p>`});
@@ -677,7 +677,7 @@ add({name:'Workflow',li:'guide',where:'From camera to plenary, in Guide',go:()=>
 add({name:'Rules video script',li:'map',where:'Shots, lines and takes',go:()=>location.assign('script/')},'script desk shot list scenes lines director editor takes prompter spider-man peter');
 add({name:'Media room layout',li:'map',where:'Cattle Barons, in Guide',go:()=>{show('guide');$('roomplan').scrollIntoView({block:'start'})}},'media room layout cattle barons dit table workstation tables chairs snacks tripods seats equipment gear');
 add({name:'Formatting standards',li:'screen',where:'Sizes, names and file type, in Guide',go:()=>{show('guide');$('formats').scrollIntoView({block:'start'})}},'format standards log slog s-log s-cinetone color picture profile shutter size resolution aspect ratio file name folder frame rate h264 mp4 reels center side screen export');
-add({name:'Room Rules',li:'guide',where:'Media room, in Guide',go:()=>{show('guide');$('roomrules').scrollIntoView({block:'start'})}},'media room rules food drinks bottle countertop snacks trash clean gaffer tape trip hazard midnight reset cattle barons');
+add({name:'Room Rules',li:'guide',where:'Media room, in Guide',go:()=>{show('guide');$('roomrules').scrollIntoView({block:'start'})}},'media room rules food drinks bottle countertop snacks trash clean gaffer tape trip hazard reset end of day leave cattle barons');
 add({name:'DIT table',li:'card',where:'Where your SD card goes, in Guide',go:()=>{show('guide');$('cardtable').scrollIntoView({block:'start'})}},'card table digital imaging technician not backed up red green tape laptop min box ssd media room table layout');
 for(const k in INFO)add({name:INFO[k][0],li:INFO[k][4],where:INFO[k][3],go:()=>show(k)},INFO[k][2]);
 const toI=id=>()=>{show('info');$(id).scrollIntoView({block:'start'})};
