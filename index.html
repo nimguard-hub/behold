@@ -241,7 +241,7 @@ const BLK=[
 ['d0',28,10,11,'Media team devo','',{jobs:{min:'Leads devo'}}],
 ['m1',28,11,15.5,'Pre-conference','The media team has lunch and play time in this slot.',{on:1}],
 ['m2',28,15.5,19,'Registration','The media team films content, edits and takes pictures. The public website opens the line at 3:00 PM.',{on:1}],
-['m3',28,19,22,'Plenary 1','Christ as Savior',{on:1,p:1}],
+['m3',28,19,22+35/60,'Plenary 1','Christ as Savior',{on:1,p:1}],
 ['m4',28,22,23.5,'Small group','',{on:1}],
 ['t1',29,8,9,'Breakfast and small group','',{on:1}],
 ['t2',29,9,10.5,'Plenary 2','',{on:1,p:2}],
@@ -556,7 +556,7 @@ const mth=k=>`<section class="mat"><h2>${FLN[k]}</h2><button type="button" class
 const rMap=()=>`<div class="inf"><ol class="ls mrm"><li><button type="button" class="rw" data-act="map" data-k="g" data-r="${roomI('Enterprise Ballroom')}"><i class="ti mor mbl">${line(LI.pin,2)}</i><div><h3>Main ballroom: Enterprise 1 to 4</h3><p>Every plenary. Ground level, blue on the map</p></div></button></li><li><button type="button" class="rw" data-act="map" data-k="g" data-r="${roomI('Cattle Barons')}"><i class="ti mor">${line(LI.pin,2)}</i><div><h3>Our media room: Cattle Barons</h3><p>Ground level, orange on the map</p></div></button></li></ol>${mth('g')}<section class="mat"><h2>Other rooms to know</h2><ol class="ls mrm">${[['Maverick','HQ, lost and found','purple'],['Hill','First aid','pink'],['Dallas','Prayer room','green']].map(([n,t,c])=>`<li><button type="button" class="rw" data-act="map" data-k="g" data-r="${roomI(n)}"><i class="ti mor" style="background:${HOT[n][3]}">${line(LI.pin,2)}</i><div><h3>${t}: ${n}</h3><p>Ground level, ${c} on the map</p></div></button></li>`).join('')}</ol></section>${mth('l')}</div>`;
 /* ---- info: conference and hotel ---- */
 // The Program tab of the Media News 2026 sheet (Dec 25 copy). Each row there is 30 minutes.
-const PROG=[['Monday, December 28',[['11:00 AM - 3:30 PM','Pre-Conference'],['3:30 - 7:00 PM','Registration'],['7:00 - 10:00 PM','Plenary I','Christ as Savior'],['10:00 - 11:30 PM','Small Group']]],
+const PROG=[['Monday, December 28',[['11:00 AM - 3:30 PM','Pre-Conference'],['3:30 - 7:00 PM','Registration'],['7:00 - 10:35 PM','Plenary I','Christ as Savior'],['10:00 - 11:30 PM','Small Group']]],
 ['Tuesday, December 29',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 10:30 AM','Plenary II'],['10:30 AM - 12:00 PM','Elective Seminars I'],['12:00 - 1:30 PM','Lunch'],['1:30 - 3:00 PM','Elective Seminars II'],['3:00 - 5:30 PM','Regional Competitions'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary III','Christ as Lord'],['10:00 - 11:30 PM','Small Group']]],
 ['Wednesday, December 30',[['8:00 - 9:00 AM','Breakfast & Small Group'],['9:00 - 11:00 AM','Plenary IV'],['11:00 AM - 12:30 PM','LTC'],['12:30 - 2:00 PM','Lunch'],['2:00 - 5:30 PM','Missions Fair'],['5:30 - 7:00 PM','Dinner'],['7:00 - 10:00 PM','Plenary V','Ambassadors for Christ'],['10:00 - 11:30 PM','Small Group']]],
 ['Thursday, December 31',[['8:00 - 9:30 AM','Breakfast'],['9:30 - 11:00 AM','Campus Breakout Time','Travel Day'],['11:00 AM - 12:00 PM','Pack-up & Check-Out by 12pm'],['12:00 PM','Goodbye']]]];
